@@ -1,0 +1,6 @@
+{
+  "name": "AI-01 Trading Assistant",
+  "description": "Plateforme professionnelle d'analyse des marchés Futures (NQ, ES, GC, YM) avec stratégies ICT, SMC et Second Entry, données réelles CME/COMEX/CBOT et laboratoire IA GPT/Gemini.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

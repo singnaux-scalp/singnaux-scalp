@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #050b18;
+    color: #f1f5f9;
+    overflow-x: hidden;
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom dark scrollbar matching midnight blue theme */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #071022;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1d3563;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2563eb;
+}
+
+/* Subtle panel gradient matching the reference aesthetic */
+.panel-surface {
+  background: linear-gradient(180deg, rgba(14, 26, 54, 0.94) 0%, rgba(9, 18, 39, 0.96) 100%);
+  border: 1px solid rgba(56, 130, 246, 0.22);
+  box-shadow: 0 8px 32px rgba(2, 8, 23, 0.45), inset 0 1px 0 rgba(125, 190, 255, 0.08);
+}
+
+.panel-surface-elevated {
+  background: linear-gradient(180deg, rgba(18, 34, 68, 0.96) 0%, rgba(11, 22, 47, 0.98) 100%);
+  border: 1px solid rgba(59, 130, 246, 0.34);
+  box-shadow: 0 10px 36px rgba(2, 8, 23, 0.55), inset 0 1px 0 rgba(125, 190, 255, 0.12);
+}
+
+.nav-active-btn {
+  background: linear-gradient(90deg, #1d64f2 0%, #0ea5e9 100%);
+  box-shadow: 0 4px 18px rgba(37, 99, 235, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.cta-live-btn {
+  background: linear-gradient(90deg, #1e40af 0%, #2563eb 60%, #0284c7 100%);
+  border: 1px solid rgba(96, 165, 250, 0.5);
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.38);
+}

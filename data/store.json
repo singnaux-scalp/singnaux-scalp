@@ -1,0 +1,3122 @@
+{
+  "settings": {
+    "defaultInstrument": "NQ",
+    "defaultTimeframe": "5m",
+    "defaultStrategyId": "ict",
+    "liveAnalysisEnabled": false,
+    "pollIntervalSeconds": 20,
+    "autoReconnect": true,
+    "soundEnabled": true,
+    "soundBuyEnabled": true,
+    "soundSellEnabled": true,
+    "soundDisconnectEnabled": true,
+    "alertInstruments": [
+      "NQ",
+      "ES",
+      "GC",
+      "YM"
+    ],
+    "alertStrategies": [
+      "ict",
+      "smc",
+      "second_entry"
+    ],
+    "duplicateCooldownMinutes": 15,
+    "showZones": false,
+    "showOrderBlocks": false,
+    "showFvg": false,
+    "showStructure": true,
+    "showLiquidity": false,
+    "showSignalLevels": false,
+    "showKillZones": true,
+    "showPdhPdl": false,
+    "maxBarsVisible": 120
+  },
+  "strategies": [
+    {
+      "id": "ict",
+      "name": "ICT",
+      "shortName": "ICT",
+      "description": "Inner Circle Trader : Liquidity Sweeps, Fair Value Gaps (FVG), Order Blocks, Breaker Blocks, Market Structure Shift (MSS), BOS/CHoCH, Premium/Discount, Kill Zones, PDH/PDL et PWH/PWL.",
+      "isDefault": true,
+      "isCustom": false,
+      "approved": true,
+      "status": "active",
+      "version": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "createdAt": "2026-12-27T19:06:49.911Z",
+          "summary": "Moteur ICT initial indépendant avec règles programmées vérifiables.",
+          "parameters": {
+            "swingLength": 4,
+            "fvgMinAtrRatio": 0.2,
+            "sweepLookback": 18,
+            "rr1": 1.5,
+            "rr2": 2.5,
+            "requireKillZoneBonus": true,
+            "usePremiumDiscount": true,
+            "minConfidence": 60
+          }
+        }
+      ],
+      "rules": [
+        "Liquidity Sweep (balayage d’un plus haut/plus bas récent ou PDH/PDL/PWH/PWL)",
+        "Market Structure Shift (MSS) / BOS / CHoCH confirmé par clôture",
+        "Fair Value Gap (FVG) à 3 bougies avec déséquilibre minimum",
+        "Order Block institutionnel & Breaker Block après cassure",
+        "Positionnement Premium (> 50%) pour SELL et Discount (< 50%) pour BUY",
+        "Pondération horaire Kill Zones (Londres, New York AM, New York PM)",
+        "Niveaux de référence Previous Day High/Low & Previous Week High/Low"
+      ],
+      "timeframes": [
+        "1m",
+        "2m",
+        "5m",
+        "15m",
+        "30m",
+        "1h",
+        "4h"
+      ],
+      "parameters": {
+        "swingLength": 4,
+        "fvgMinAtrRatio": 0.2,
+        "sweepLookback": 18,
+        "rr1": 1.5,
+        "rr2": 2.5,
+        "requireKillZoneBonus": true,
+        "usePremiumDiscount": true,
+        "minConfidence": 60
+      },
+      "createdAt": "2026-12-27T19:06:49.911Z",
+      "updatedAt": "2026-12-27T19:06:49.911Z"
+    },
+    {
+      "id": "smc",
+      "name": "SMC",
+      "shortName": "SMC",
+      "description": "Smart Money Concepts : Market Structure, Order Blocks, Fair Value Gaps, Liquidité interne & externe, BOS, CHoCH, Inducement (IDM), Zones Supply & Demand, retests et confirmations.",
+      "isDefault": false,
+      "isCustom": false,
+      "approved": true,
+      "status": "active",
+      "version": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "createdAt": "2026-12-27T19:06:49.911Z",
+          "summary": "Moteur SMC indépendant axé sur la structure, Supply/Demand et Inducement.",
+          "parameters": {
+            "swingLength": 5,
+            "impulseAtrMultiplier": 1.3,
+            "fvgMinAtrRatio": 0.18,
+            "rr1": 1.8,
+            "rr2": 3,
+            "requireRetestConfirmation": true,
+            "detectInducement": true,
+            "minConfidence": 60
+          }
+        }
+      ],
+      "rules": [
+        "Identification de la structure externe (BOS) et interne (CHoCH)",
+        "Zones Supply & Demand créées par une impulsion > 1.3x ATR",
+        "Order Blocks non mitigés et Fair Value Gaps associés",
+        "Détection de l’Inducement (IDM) avant retour en zone",
+        "Liquidité interne et externe (equal highs / equal lows)",
+        "Validation par retest et bougie de confirmation dans la zone"
+      ],
+      "timeframes": [
+        "1m",
+        "2m",
+        "5m",
+        "15m",
+        "30m",
+        "1h",
+        "4h"
+      ],
+      "parameters": {
+        "swingLength": 5,
+        "impulseAtrMultiplier": 1.3,
+        "fvgMinAtrRatio": 0.18,
+        "rr1": 1.8,
+        "rr2": 3,
+        "requireRetestConfirmation": true,
+        "detectInducement": true,
+        "minConfidence": 60
+      },
+      "createdAt": "2026-12-27T19:06:49.911Z",
+      "updatedAt": "2026-12-27T19:06:49.911Z"
+    },
+    {
+      "id": "second_entry",
+      "name": "Second Entry",
+      "shortName": "2nd Entry",
+      "description": "Price Action Second Entry (2EL / 2ES) : identification de tendance via EMA21 et structure, comptage précis des pullbacks (1st Entry -> 2nd Entry), bougies de confirmation et invalidation stricte.",
+      "isDefault": false,
+      "isCustom": false,
+      "approved": true,
+      "status": "active",
+      "version": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "createdAt": "2026-12-27T19:06:49.911Z",
+          "summary": "Moteur Second Entry Long/Short indépendant basé sur le price action.",
+          "parameters": {
+            "emaPeriod": 21,
+            "minTrendSlopeAtr": 0.08,
+            "maxPullbackBars": 12,
+            "rr1": 1.5,
+            "rr2": 2.2,
+            "requireSignalBarClose": true,
+            "minConfidence": 58
+          }
+        }
+      ],
+      "rules": [
+        "Identification stricte de tendance (EMA21 pente + séquences HH/HL ou LH/LL)",
+        "Détection du pullback à deux jambes (comptage 1st Entry puis 2nd Entry)",
+        "Second Entry Long (2EL) en tendance haussière sur bougie de signal haussière",
+        "Second Entry Short (2ES) en tendance baissière sur bougie de signal baissière",
+        "Validation par corps/mèche de la bougie de confirmation",
+        "Invalidation immédiate si cassure du swing de tendance opposé"
+      ],
+      "timeframes": [
+        "1m",
+        "2m",
+        "5m",
+        "15m",
+        "30m",
+        "1h",
+        "4h"
+      ],
+      "parameters": {
+        "emaPeriod": 21,
+        "minTrendSlopeAtr": 0.08,
+        "maxPullbackBars": 12,
+        "rr1": 1.5,
+        "rr2": 2.2,
+        "requireSignalBarClose": true,
+        "minConfidence": 58
+      },
+      "createdAt": "2026-12-27T19:06:49.911Z",
+      "updatedAt": "2026-12-27T19:06:49.911Z"
+    }
+  ],
+  "signals": [
+    {
+      "id": "sig_NQ_1m_second_entry_SELL_1798133880",
+      "fingerprint": "NQ_1m_second_entry_SELL_1798133880",
+      "instrument": "NQ",
+      "timeframe": "1m",
+      "strategyId": "second_entry",
+      "strategyName": "Second Entry",
+      "direction": "SELL",
+      "stage": "CONFIRMED",
+      "outcome": "OPEN",
+      "entryPrice": 28278,
+      "stopLoss": 28341,
+      "tp1": 28183.5,
+      "tp2": 28139.5,
+      "riskReward1": 1.5,
+      "riskReward2": 2.2,
+      "confidence": 99,
+      "confidenceBreakdown": [
+        {
+          "label": "Structure Second Entry Short (2ES)",
+          "points": 30,
+          "maxPoints": 30
+        },
+        {
+          "label": "Pente de tendance EMA validée",
+          "points": 22,
+          "maxPoints": 22
+        },
+        {
+          "label": "Bougie de signal baissière",
+          "points": 20,
+          "maxPoints": 20
+        },
+        {
+          "label": "Proximité zone EMA (pullback sain)",
+          "points": 18,
+          "maxPoints": 18
+        },
+        {
+          "label": "Deuxième jambe de pullback propre",
+          "points": 10,
+          "maxPoints": 10
+        }
+      ],
+      "timestamp": 1798133880,
+      "detectedAt": "2026-12-24T17:38:00.000Z",
+      "resultPoints": 1.5,
+      "theoreticalUsd": 30,
+      "explanation": "Second Entry Short (2ES) validé en tendance baissière : 2ème tentative de reprise vendeuse sous le plus bas précédent après pullback vers EMA21.",
+      "confirmations": [
+        "Pente EMA21 négative et structure baissière active",
+        "Pullback à deux jambes identifié (1ES puis 2ES)",
+        "Bougie de signal clôturant dans la moitié basse (85% corps)"
+      ],
+      "invalidationConditions": [
+        "Cassure franche du plus haut du pullback (28341)",
+        "Clôture durable au-dessus d'EMA21"
+      ],
+      "source": "historical_scan",
+      "dataMode": "historical"
+    },
+    {
+      "id": "sig_NQ_1m_ict_BUY_1798133520",
+      "fingerprint": "NQ_1m_ict_BUY_1798133520",
+      "instrument": "NQ",
+      "timeframe": "1m",
+      "strategyId": "ict",
+      "strategyName": "ICT",
+      "direction": "BUY",
+      "stage": "CONFIRMED",
+      "outcome": "SL_HIT",
+      "entryPrice": 28303.5,
+      "stopLoss": 28283.5,
+      "tp1": 28333.5,
+      "tp2": 28353.5,
+      "riskReward1": 1.5,
+      "riskReward2": 2.5,
+      "confidence": 78,
+      "confidenceBreakdown": [
+        {
+          "label": "Liquidity Sweep validé",
+          "points": 25,
+          "maxPoints": 25
+        },
+        {
+          "label": "Rejection bougie / Displacement",
+          "points": 18,
+          "maxPoints": 18
+        },
+        {
+          "label": "Fair Value Gap (FVG)",
+          "points": 18,
+          "maxPoints": 18
+        },
+        {
+          "label": "Order Block aligné",
+          "points": 0,
+          "maxPoints": 16
+        },
+        {
+          "label": "Premium / Discount (50%)",
+          "points": 13,
+          "maxPoints": 13
+        },
+        {
+          "label": "Kill Zone horaire",
+          "points": 4,
+          "maxPoints": 10
+        }
+      ],
+      "timestamp": 1798133520,
+      "detectedAt": "2026-12-24T17:32:00.000Z",
+      "resolvedAt": "2026-12-24T17:38:00.000Z",
+      "resolvedPrice": 28283.5,
+      "resultPoints": -20,
+      "theoreticalUsd": -400,
+      "explanation": "Configuration ICT haussière : sweep SSL suivi d'une réintégration acheteuse en zone Discount avec FVG actif.",
+      "confirmations": [
+        "Balayage de liquidité vendeuse (SSL) sous 28292.5",
+        "Clôture de rejet de 54% du range de la bougie",
+        "Présence d’un Fair Value Gap directionnel récent",
+        "Exécution en zone Discount (< 50%)"
+      ],
+      "invalidationConditions": [
+        "Clôture franche sous 28283.5 (invalidation du sweep SSL)",
+        "Perte de structure (MSS opposé) avant d’atteindre le TP1"
+      ],
+      "source": "historical_scan",
+      "dataMode": "historical"
+    },
+    {
+      "id": "sig_NQ_1m_ict_BUY_1798132440",
+      "fingerprint": "NQ_1m_ict_BUY_1798132440",
+      "instrument": "NQ",
+      "timeframe": "1m",
+      "strategyId": "ict",
+      "strategyName": "ICT",
+      "direction": "BUY",
+      "stage": "CONFIRMED",
+      "outcome": "SL_HIT",
+      "entryPrice": 28319.75,
+      "stopLoss": 28302.75,
+      "tp1": 28345.25,
+      "tp2": 28362.25,
+      "riskReward1": 1.5,
+      "riskReward2": 2.5,
+      "confidence": 78,
+      "confidenceBreakdown": [
+        {
+          "label": "Liquidity Sweep validé",
+          "points": 25,
+          "maxPoints": 25
+        },
+        {
+          "label": "Rejection bougie / Displacement",
+          "points": 18,
+          "maxPoints": 18
+        },
+        {
+          "label": "Fair Value Gap (FVG)",
+          "points": 18,
+          "maxPoints": 18
+        },
+        {
+          "label": "Order Block aligné",
+          "points": 0,
+          "maxPoints": 16
+        },
+        {
+          "label": "Premium / Discount (50%)",
+          "points": 13,
+          "maxPoints": 13
+        },
+        {
+          "label": "Kill Zone horaire",
+          "points": 4,
+          "maxPoints": 10
+        }
+      ],
+      "timestamp": 1798132440,
+      "detectedAt": "2026-12-24T17:14:00.000Z",
+      "resolvedAt": "2026-12-24T17:31:00.000Z",
+      "resolvedPrice": 28302.75,
+      "resultPoints": -17,
+      "theoreticalUsd": -340,
+      "explanation": "Configuration ICT haussière : sweep SSL suivi d'une réintégration acheteuse en zone Discount avec FVG actif.",
+      "confirmations": [
+        "Balayage de liquidité vendeuse (SSL) sous 28311.5",
+        "Clôture de rejet de 56% du range de la bougie",
+        "Présence d’un Fair Value Gap directionnel récent",
+        "Exécution en zone Discount (< 50%)"
+      ],
+      "invalidationConditions": [
+        "Clôture franche sous 28302.75 (invalidation du sweep SSL)",
+        "Perte de structure (MSS opposé) avant d’atteindre le TP1"
+      ],
+      "source": "historical_scan",
+      "dataMode": "historical"
+    },
+    {
+      "id": "sig_NQ_1m_second_entry_SELL_1798132380",
+      "fingerprint": "NQ_1m_second_entry_SELL_1798132380",
+      "instrument": "NQ",
+      "timeframe": "1m",
+      "strategyId": "second_entry",
+      "strategyName": "Second Entry",
+      "direction": "SELL",
+      "stage": "CONFIRMED",
+      "outcome": "TP1_HIT",
+      "entryPrice": 28311.75,
+      "stopLoss": 28363.75,
+      "tp1": 28233.75,
+      "tp2": 28197.25,
+      "riskReward1": 1.5,
+      "riskReward2": 2.2,
+      "confidence": 88,
+      "confidenceBreakdown": [
+        {
+          "label": "Structure Second Entry Short (2ES)",
+          "points": 30,
+          "maxPoints": 30
+        },
+        {
+          "label": "Pente de tendance EMA validée",
+          "points": 22,
+          "maxPoints": 22
+        },
+        {
+          "label": "Bougie de signal baissière",
+          "points": 20,
+          "maxPoints": 20
+        },
+        {
+          "label": "Proximité zone EMA (pullback sain)",
+          "points": 6,
+          "maxPoints": 18
+        },
+        {
+          "label": "Deuxième jambe de pullback propre",
+          "points": 10,
+          "maxPoints": 10
+        }
+      ],
+      "timestamp": 1798132380,
+      "detectedAt": "2026-12-24T17:13:00.000Z",
+      "resolvedPrice": 28233.75,
+      "resultPoints": 78,
+      "theoreticalUsd": 1560,
+      "explanation": "Second Entry Short (2ES) validé en tendance baissière : 2ème tentative de reprise vendeuse sous le plus bas précédent après pullback vers EMA21.",
+      "confirmations": [
+        "Pente EMA21 négative et structure baissière active",
+        "Pullback à deux jambes identifié (1ES puis 2ES)",
+        "Bougie de signal clôturant dans la moitié basse (51% corps)"
+      ],
+      "invalidationConditions": [
+        "Cassure franche du plus haut du pullback (28363.75)",
+        "Clôture durable au-dessus d'EMA21"
+      ],
+      "source": "historical_scan",
+      "dataMode": "historical"
+    },
+    {
+      "id": "sig_NQ_1m_second_entry_BUY_1798131780",
+      "fingerprint": "NQ_1m_second_entry_BUY_1798131780",
+      "instrument": "NQ",
+      "timeframe": "1m",
+      "strategyId": "second_entry",
+      "strategyName": "Second Entry",
+      "direction": "BUY",
+      "stage": "CONFIRMED",
+      "outcome": "SL_HIT",
+      "entryPrice": 28358.25,
+      "stopLoss": 28323.75,
+      "tp1": 28410,
+      "tp2": 28434.25,
+      "riskReward1": 1.5,
+      "riskReward2": 2.2,
+      "confidence": 88,
+      "confidenceBreakdown": [
+        {
+          "label": "Structure Second Entry Long (2EL)",
+          "points": 30,
+          "maxPoints": 30
+        },
+        {
+          "label": "Pente de tendance EMA validée",
+          "points": 22,
+          "maxPoints": 22
+        },
+        {
+          "label": "Bougie de signal haussière",
+          "points": 20,
+          "maxPoints": 20
+        },
+        {
+          "label": "Proximité zone EMA (pullback sain)",
+          "points": 6,
+          "maxPoints": 18
+        },
+        {
+          "label": "Deuxième jambe de pullback propre",
+          "points": 10,
+          "maxPoints": 10
+        }
+      ],
+      "timestamp": 1798131780,
+      "detectedAt": "2026-12-24T17:03:00.000Z",
+      "resolvedAt": "2026-12-24T17:12:00.000Z",
+      "resolvedPrice": 28323.75,
+      "resultPoints": -34.5,
+      "theoreticalUsd": -690,
+      "explanation": "Second Entry Long (2EL) validé en tendance haussière : 2ème tentative de reprise acheteuse au-dessus du plus haut précédent après pullback vers EMA21.",
+      "confirmations": [
+        "Pente EMA21 positive et structure haussière active",
+        "Pullback à deux jambes identifié (1EL puis 2EL)",
+        "Bougie de signal clôturant dans la moitié haute (58% corps)"
+      ],
+      "invalidationConditions": [
+        "Cassure franche du plus bas du pullback (28323.75)",
+        "Clôture durable sous EMA21"
+      ],
+      "source": "historical_scan",
+      "dataMode": "historical"
+    },
+    {
+      "id": "sig_NQ_1m_second_entry_SELL_1798130940",
+      "fingerprint": "NQ_1m_second_entry_SELL_1798130940",
+      "instrument": "NQ",
+      "timeframe": "1m",
+      "strategyId": "second_entry",
+      "strategyName": "Second Entry",
+      "direction": "SELL",
+      "stage": "CONFIRMED",
+      "outcome": "SL_HIT",
+      "entryPrice": 28323.75,
+      "stopLoss": 28345.5,
+      "tp1": 28291.25,
+      "tp2": 28276,
+      "riskReward1": 1.5,
+      "riskReward2": 2.2,
+      "confidence": 99,
+      "confidenceBreakdown": [
+        {
+          "label": "Structure Second Entry Short (2ES)",
+          "points": 30,
+          "maxPoints": 30
+        },
+        {
+          "label": "Pente de tendance EMA validée",
+          "points": 22,
+          "maxPoints": 22
+        },
+        {
+          "label": "Bougie de signal baissière",
+          "points": 20,
+          "maxPoints": 20
+        },
+        {
+          "label": "Proximité zone EMA (pullback sain)",
+          "points": 18,
+          "maxPoints": 18
+        },
+        {
+          "label": "Deuxième jambe de pullback propre",
+          "points": 10,
+          "maxPoints": 10
+        }
+      ],
+      "timestamp": 1798130940,
+      "detectedAt": "2026-12-24T16:49:00.000Z",
+      "resolvedAt": "2026-12-24T17:02:00.000Z",
+      "resolvedPrice": 28345.5,
+      "resultPoints": -21.75,
+      "theoreticalUsd": -435,
+      "explanation": "Second Entry Short (2ES) validé en tendance baissière : 2ème tentative de reprise vendeuse sous le plus bas précédent après pullback vers EMA21.",
+      "confirmations": [
+        "Pente EMA21 négative et structure baissière active",
+        "Pullback à deux jambes identifié (1ES puis 2ES)",
+        "Bougie de signal clôturant dans la moitié basse (60% corps)"
+      ],
+      "invalidationConditions": [
+        "Cassure franche du plus haut du pullback (28345.5)",
+        "Clôture durable au-dessus d'EMA21"
+      ],
+      "source": "historical_scan",
+      "dataMode": "historical"
+    },
+    {
+      "id": "sig_NQ_1m_second_entry_SELL_1798130280",
+      "fingerprint": "NQ_1m_second_entry_SELL_1798130280",
+      "instrument": "NQ",
+      "timeframe": "1m",
+      "strategyId": "second_entry",
+      "strategyName": "Second Entry",
+      "direction": "SELL",
+      "stage": "CONFIRMED",
+      "outcome": "EXPIRED",
+      "entryPrice": 28334.25,
+      "stopLoss": 28376,
+      "tp1": 28271.75,
+      "tp2": 28242.5,
+      "riskReward1": 1.5,
+      "riskReward2": 2.2,
+      "confidence": 88,
+      "confidenceBreakdown": [
+        {
+          "label": "Structure Second Entry Short (2ES)",
+          "points": 30,
+          "maxPoints": 30
+        },
+        {
+          "label": "Pente de tendance EMA validée",
+          "points": 22,
+          "maxPoints": 22
+        },
+        {
+          "label": "Bougie de signal baissière",
+          "points": 20,
+          "maxPoints": 20
+        },
+        {
+          "label": "Proximité zone EMA (pullback sain)",
+          "points": 6,
+          "maxPoints": 18
+        },
+        {
+          "label": "Deuxième jambe de pullback propre",
+          "points": 10,
+          "maxPoints": 10
+        }
+      ],
+      "timestamp": 1798130280,
+      "detectedAt": "2026-12-24T16:38:00.000Z",
+      "resolvedAt": "2026-12-24T18:00:00.000Z",
+      "resolvedPrice": 28276.5,
+      "resultPoints": 57.75,
+      "theoreticalUsd": 1155,
+      "explanation": "Second Entry Short (2ES) validé en tendance baissière : 2ème tentative de reprise vendeuse sous le plus bas précédent après pullback vers EMA21.",
+      "confirmations": [
+        "Pente EMA21 négative et structure baissière active",
+        "Pullback à deux jambes identifié (1ES puis 2ES)",
+        "Bougie de signal clôturant dans la moitié basse (47% corps)"
+      ],
+      "invalidationConditions": [
+        "Cassure franche du plus haut du pullback (28376)",
+        "Clôture durable au-dessus d'EMA21"
+      ],
+      "source": "historical_scan",
+      "dataMode": "historical"
+    },
+    {
+      "id": "sig_NQ_1m_second_entry_BUY_1798128720",
+      "fingerprint": "NQ_1m_second_entry_BUY_1798128720",
+      "instrument": "NQ",
+      "timeframe": "1m",
+      "strategyId": "second_entry",
+      "strategyName": "Second Entry",
+      "direction": "BUY",
+      "stage": "CONFIRMED",
+      "outcome": "SL_HIT",
+      "entryPrice": 28380.5,
+      "stopLoss": 28327,
+      "tp1": 28460.75,
+      "tp2": 28498.25,
+      "riskReward1": 1.5,
+      "riskReward2": 2.2,
+      "confidence": 88,
+      "confidenceBreakdown": [
+        {
+          "label": "Structure Second Entry Long (2EL)",
+          "points": 30,
+          "maxPoints": 30
+        },
+        {
+          "label": "Pente de tendance EMA validée",
+          "points": 22,
+          "maxPoints": 22
+        },
+        {
+          "label": "Bougie de signal haussière",
+          "points": 20,
+          "maxPoints": 20
+        },
+        {
+          "label": "Proximité zone EMA (pullback sain)",
+          "points": 6,
+          "maxPoints": 18
+        },
+        {
+          "label": "Deuxième jambe de pullback propre",
+          "points": 10,
+          "maxPoints": 10
+        }
+      ],
+      "timestamp": 1798128720,
+      "detectedAt": "2026-12-24T16:12:00.000Z",
+      "resolvedAt": "2026-12-24T16:38:00.000Z",
+      "resolvedPrice": 28327,
+      "resultPoints": -53.5,
+      "theoreticalUsd": -1070,
+      "explanation": "Second Entry Long (2EL) validé en tendance haussière : 2ème tentative de reprise acheteuse au-dessus du plus haut précédent après pullback vers EMA21.",
+      "confirmations": [
+        "Pente EMA21 positive et structure haussière active",
+        "Pullback à deux jambes identifié (1EL puis 2EL)",
+        "Bougie de signal clôturant dans la moitié haute (51% corps)"
+      ],
+      "invalidationConditions": [
+        "Cassure franche du plus bas du pullback (28327)",
+        "Clôture durable sous EMA21"
+      ],
+      "source": "historical_scan",
+      "dataMode": "historical"
+    },
+    {
+      "id": "sig_NQ_1m_ict_BUY_1798128060",
+      "fingerprint": "NQ_1m_ict_BUY_1798128060",
+      "instrument": "NQ",
+      "timeframe": "1m",
+      "strategyId": "ict",
+      "strategyName": "ICT",
+      "direction": "BUY",
+      "stage": "CONFIRMED",
+      "outcome": "TP2_HIT",
+      "entryPrice": 28339.5,
+      "stopLoss": 28325.5,
+      "tp1": 28360.5,
+      "tp2": 28374.5,
+      "riskReward1": 1.5,
+      "riskReward2": 2.5,
+      "confidence": 60,
+      "confidenceBreakdown": [
+        {
+          "label": "Liquidity Sweep validé",
+          "points": 25,
+          "maxPoints": 25
+        },
+        {
+          "label": "Rejection bougie / Displacement",
+          "points": 18,
+          "maxPoints": 18
+        },
+        {
+          "label": "Fair Value Gap (FVG)",
+          "points": 0,
+          "maxPoints": 18
+        },
+        {
+          "label": "Order Block aligné",
+          "points": 0,
+          "maxPoints": 16
+        },
+        {
+          "label": "Premium / Discount (50%)",
+          "points": 13,
+          "maxPoints": 13
+        },
+        {
+          "label": "Kill Zone horaire",
+          "points": 4,
+          "maxPoints": 10
+        }
+      ],
+      "timestamp": 1798128060,
+      "detectedAt": "2026-12-24T16:01:00.000Z",
+      "resolvedAt": "2026-12-24T16:11:00.000Z",
+      "resolvedPrice": 28374.5,
+      "resultPoints": 35,
+      "theoreticalUsd": 700,
+      "explanation": "Configuration ICT haussière : sweep SSL suivi d'une réintégration acheteuse en zone Discount.",
+      "confirmations": [
+        "Balayage de liquidité vendeuse (SSL) sous 28330.75",
+        "Clôture de rejet de 48% du range de la bougie",
+        "Exécution en zone Discount (< 50%)"
+      ],
+      "invalidationConditions": [
+        "Clôture franche sous 28325.5 (invalidation du sweep SSL)",
+        "Perte de structure (MSS opposé) avant d’atteindre le TP1"
+      ],
+      "source": "historical_scan",
+      "dataMode": "historical"
+    },
+    {
+      "id": "sig_NQ_1m_ict_SELL_1798126560",
+      "fingerprint": "NQ_1m_ict_SELL_1798126560",
+      "instrument": "NQ",
+      "timeframe": "1m",
+      "strategyId": "ict",
+      "strategyName": "ICT",
+      "direction": "SELL",
+      "stage": "CONFIRMED",
+      "outcome": "SL_HIT",
+      "entryPrice": 28357,
+      "stopLoss": 28377,
+      "tp1": 28327,
+      "tp2": 28307,
+      "riskReward1": 1.5,
+      "riskReward2": 2.5,
+      "confidence": 66,
+      "confidenceBreakdown": [
+        {
+          "label": "Liquidity Sweep validé",
+          "points": 25,
+          "maxPoints": 25
+        },
+        {
+          "label": "Rejection bougie / Displacement",
+          "points": 18,
+          "maxPoints": 18
+        },
+        {
+          "label": "Fair Value Gap (FVG)",
+          "points": 0,
+          "maxPoints": 18
+        },
+        {
+          "label": "Order Block aligné",
+          "points": 0,
+          "maxPoints": 16
+        },
+        {
+          "label": "Premium / Discount (50%)",
+          "points": 13,
+          "maxPoints": 13
+        },
+        {
+          "label": "Kill Zone horaire",
+          "points": 10,
+          "maxPoints": 10
+        }
+      ],
+      "timestamp": 1798126560,
+      "detectedAt": "2026-12-24T15:36:00.000Z",
+      "resolvedAt": "2026-12-24T16:11:00.000Z",
+      "resolvedPrice": 28377,
+      "resultPoints": -20,
+      "theoreticalUsd": -400,
+      "explanation": "Configuration ICT baissière : sweep BSL suivi d'une réintégration vendeuse en zone Premium.",
+      "confirmations": [
+        "Balayage de liquidité acheteuse (BSL) au-dessus de 28370.75",
+        "Clôture de rejet de 47% du range de la bougie",
+        "Exécution en zone Premium (> 50%)",
+        "Fenêtre institutionnelle active : NY AM Kill Zone"
+      ],
+      "invalidationConditions": [
+        "Clôture franche au-dessus de 28377 (invalidation du sweep BSL)",
+        "Perte de structure (MSS opposé) avant d’atteindre le TP1"
+      ],
+      "source": "historical_scan",
+      "dataMode": "historical"
+    },
+    {
+      "id": "sig_NQ_1m_ict_BUY_1798125720",
+      "fingerprint": "NQ_1m_ict_BUY_1798125720",
+      "instrument": "NQ",
+      "timeframe": "1m",
+      "strategyId": "ict",
+      "strategyName": "ICT",
+      "direction": "BUY",
+      "stage": "CONFIRMED",
+      "outcome": "TP1_HIT",
+      "entryPrice": 28341.75,
+      "stopLoss": 28315.75,
+      "tp1": 28380.75,
+      "tp2": 28406.75,
+      "riskReward1": 1.5,
+      "riskReward2": 2.5,
+      "confidence": 66,
+      "confidenceBreakdown": [
+        {
+          "label": "Liquidity Sweep validé",
+          "points": 25,
+          "maxPoints": 25
+        },
+        {
+          "label": "Rejection bougie / Displacement",
+          "points": 18,
+          "maxPoints": 18
+        },
+        {
+          "label": "Fair Value Gap (FVG)",
+          "points": 0,
+          "maxPoints": 18
+        },
+        {
+          "label": "Order Block aligné",
+          "points": 0,
+          "maxPoints": 16
+        },
+        {
+          "label": "Premium / Discount (50%)",
+          "points": 13,
+          "maxPoints": 13
+        },
+        {
+          "label": "Kill Zone horaire",
+          "points": 10,
+          "maxPoints": 10
+        }
+      ],
+      "timestamp": 1798125720,
+      "detectedAt": "2026-12-24T15:22:00.000Z",
+      "resolvedPrice": 28380.75,
+      "resultPoints": 39,
+      "theoreticalUsd": 780,
+      "explanation": "Configuration ICT haussière : sweep SSL suivi d'une réintégration acheteuse en zone Discount.",
+      "confirmations": [
+        "Balayage de liquidité vendeuse (SSL) sous 28324.75",
+        "Clôture de rejet de 78% du range de la bougie",
+        "Exécution en zone Discount (< 50%)",
+        "Fenêtre institutionnelle active : NY AM Kill Zone"
+      ],
+      "invalidationConditions": [
+        "Clôture franche sous 28315.75 (invalidation du sweep SSL)",
+        "Perte de structure (MSS opposé) avant d’atteindre le TP1"
+      ],
+      "source": "historical_scan",
+      "dataMode": "historical"
+    },
+    {
+      "id": "sig_NQ_1m_second_entry_BUY_1798125180",
+      "fingerprint": "NQ_1m_second_entry_BUY_1798125180",
+      "instrument": "NQ",
+      "timeframe": "1m",
+      "strategyId": "second_entry",
+      "strategyName": "Second Entry",
+      "direction": "BUY",
+      "stage": "CONFIRMED",
+      "outcome": "EXPIRED",
+      "entryPrice": 28371.5,
+      "stopLoss": 28307.25,
+      "tp1": 28468,
+      "tp2": 28512.75,
+      "riskReward1": 1.5,
+      "riskReward2": 2.2,
+      "confidence": 99,
+      "confidenceBreakdown": [
+        {
+          "label": "Structure Second Entry Long (2EL)",
+          "points": 30,
+          "maxPoints": 30
+        },
+        {
+          "label": "Pente de tendance EMA validée",
+          "points": 22,
+          "maxPoints": 22
+        },
+        {
+          "label": "Bougie de signal haussière",
+          "points": 20,
+          "maxPoints": 20
+        },
+        {
+          "label": "Proximité zone EMA (pullback sain)",
+          "points": 18,
+          "maxPoints": 18
+        },
+        {
+          "label": "Deuxième jambe de pullback propre",
+          "points": 10,
+          "maxPoints": 10
+        }
+      ],
+      "timestamp": 1798125180,
+      "detectedAt": "2026-12-24T15:13:00.000Z",
+      "resolvedAt": "2026-12-24T18:00:00.000Z",
+      "resolvedPrice": 28276.5,
+      "resultPoints": -95,
+      "theoreticalUsd": -1900,
+      "explanation": "Second Entry Long (2EL) validé en tendance haussière : 2ème tentative de reprise acheteuse au-dessus du plus haut précédent après pullback vers EMA21.",
+      "confirmations": [
+        "Pente EMA21 positive et structure haussière active",
+        "Pullback à deux jambes identifié (1EL puis 2EL)",
+        "Bougie de signal clôturant dans la moitié haute (73% corps)"
+      ],
+      "invalidationConditions": [
+        "Cassure franche du plus bas du pullback (28307.25)",
+        "Clôture durable sous EMA21"
+      ],
+      "source": "historical_scan",
+      "dataMode": "historical"
+    },
+    {
+      "id": "sig_NQ_1m_second_entry_BUY_1798124520",
+      "fingerprint": "NQ_1m_second_entry_BUY_1798124520",
+      "instrument": "NQ",
+      "timeframe": "1m",
+      "strategyId": "second_entry",
+      "strategyName": "Second Entry",
+      "direction": "BUY",
+      "stage": "CONFIRMED",
+      "outcome": "EXPIRED",
+      "entryPrice": 28349.25,
+      "stopLoss": 28306.25,
+      "tp1": 28413.75,
+      "tp2": 28443.75,
+      "riskReward1": 1.5,
+      "riskReward2": 2.2,
+      "confidence": 99,
+      "confidenceBreakdown": [
+        {
+          "label": "Structure Second Entry Long (2EL)",
+          "points": 30,
+          "maxPoints": 30
+        },
+        {
+          "label": "Pente de tendance EMA validée",
+          "points": 22,
+          "maxPoints": 22
+        },
+        {
+          "label": "Bougie de signal haussière",
+          "points": 20,
+          "maxPoints": 20
+        },
+        {
+          "label": "Proximité zone EMA (pullback sain)",
+          "points": 18,
+          "maxPoints": 18
+        },
+        {
+          "label": "Deuxième jambe de pullback propre",
+          "points": 10,
+          "maxPoints": 10
+        }
+      ],
+      "timestamp": 1798124520,
+      "detectedAt": "2026-12-24T15:02:00.000Z",
+      "resolvedAt": "2026-12-24T18:00:00.000Z",
+      "resolvedPrice": 28276.5,
+      "resultPoints": -72.75,
+      "theoreticalUsd": -1455,
+      "explanation": "Second Entry Long (2EL) validé en tendance haussière : 2ème tentative de reprise acheteuse au-dessus du plus haut précédent après pullback vers EMA21.",
+      "confirmations": [
+        "Pente EMA21 positive et structure haussière active",
+        "Pullback à deux jambes identifié (1EL puis 2EL)",
+        "Bougie de signal clôturant dans la moitié haute (60% corps)"
+      ],
+      "invalidationConditions": [
+        "Cassure franche du plus bas du pullback (28306.25)",
+        "Clôture durable sous EMA21"
+      ],
+      "source": "historical_scan",
+      "dataMode": "historical"
+    },
+    {
+      "id": "sig_NQ_1m_second_entry_BUY_1798123920",
+      "fingerprint": "NQ_1m_second_entry_BUY_1798123920",
+      "instrument": "NQ",
+      "timeframe": "1m",
+      "strategyId": "second_entry",
+      "strategyName": "Second Entry",
+      "direction": "BUY",
+      "stage": "CONFIRMED",
+      "outcome": "EXPIRED",
+      "entryPrice": 28343.25,
+      "stopLoss": 28277.5,
+      "tp1": 28442,
+      "tp2": 28488,
+      "riskReward1": 1.5,
+      "riskReward2": 2.2,
+      "confidence": 99,
+      "confidenceBreakdown": [
+        {
+          "label": "Structure Second Entry Long (2EL)",
+          "points": 30,
+          "maxPoints": 30
+        },
+        {
+          "label": "Pente de tendance EMA validée",
+          "points": 22,
+          "maxPoints": 22
+        },
+        {
+          "label": "Bougie de signal haussière",
+          "points": 20,
+          "maxPoints": 20
+        },
+        {
+          "label": "Proximité zone EMA (pullback sain)",
+          "points": 18,
+          "maxPoints": 18
+        },
+        {
+          "label": "Deuxième jambe de pullback propre",
+          "points": 10,
+          "maxPoints": 10
+        }
+      ],
+      "timestamp": 1798123920,
+      "detectedAt": "2026-12-24T14:52:00.000Z",
+      "resolvedAt": "2026-12-24T18:00:00.000Z",
+      "resolvedPrice": 28276.5,
+      "resultPoints": -66.75,
+      "theoreticalUsd": -1335,
+      "explanation": "Second Entry Long (2EL) validé en tendance haussière : 2ème tentative de reprise acheteuse au-dessus du plus haut précédent après pullback vers EMA21.",
+      "confirmations": [
+        "Pente EMA21 positive et structure haussière active",
+        "Pullback à deux jambes identifié (1EL puis 2EL)",
+        "Bougie de signal clôturant dans la moitié haute (54% corps)"
+      ],
+      "invalidationConditions": [
+        "Cassure franche du plus bas du pullback (28277.5)",
+        "Clôture durable sous EMA21"
+      ],
+      "source": "historical_scan",
+      "dataMode": "historical"
+    },
+    {
+      "id": "sig_NQ_1m_second_entry_BUY_1798122600",
+      "fingerprint": "NQ_1m_second_entry_BUY_1798122600",
+      "instrument": "NQ",
+      "timeframe": "1m",
+      "strategyId": "second_entry",
+      "strategyName": "Second Entry",
+      "direction": "BUY",
+      "stage": "CONFIRMED",
+      "outcome": "TP1_HIT",
+      "entryPrice": 28232.5,
+      "stopLoss": 28143.25,
+      "tp1": 28366.5,
+      "tp2": 28428.75,
+      "riskReward1": 1.5,
+      "riskReward2": 2.2,
+      "confidence": 88,
+      "confidenceBreakdown": [
+        {
+          "label": "Structure Second Entry Long (2EL)",
+          "points": 30,
+          "maxPoints": 30
+        },
+        {
+          "label": "Pente de tendance EMA validée",
+          "points": 22,
+          "maxPoints": 22
+        },
+        {
+          "label": "Bougie de signal haussière",
+          "points": 20,
+          "maxPoints": 20
+        },
+        {
+          "label": "Proximité zone EMA (pullback sain)",
+          "points": 6,
+          "maxPoints": 18
+        },
+        {
+          "label": "Deuxième jambe de pullback propre",
+          "points": 10,
+          "maxPoints": 10
+        }
+      ],
+      "timestamp": 1798122600,
+      "detectedAt": "2026-12-24T14:30:00.000Z",
+      "resolvedPrice": 28366.5,
+      "resultPoints": 134,
+      "theoreticalUsd": 2680,
+      "explanation": "Second Entry Long (2EL) validé en tendance haussière : 2ème tentative de reprise acheteuse au-dessus du plus haut précédent après pullback vers EMA21.",
+      "confirmations": [
+        "Pente EMA21 positive et structure haussière active",
+        "Pullback à deux jambes identifié (1EL puis 2EL)",
+        "Bougie de signal clôturant dans la moitié haute (53% corps)"
+      ],
+      "invalidationConditions": [
+        "Cassure franche du plus bas du pullback (28143.25)",
+        "Clôture durable sous EMA21"
+      ],
+      "source": "historical_scan",
+      "dataMode": "historical"
+    },
+    {
+      "id": "sig_NQ_1m_second_entry_BUY_1798086540",
+      "fingerprint": "NQ_1m_second_entry_BUY_1798086540",
+      "instrument": "NQ",
+      "timeframe": "1m",
+      "strategyId": "second_entry",
+      "strategyName": "Second Entry",
+      "direction": "BUY",
+      "stage": "CONFIRMED",
+      "outcome": "TP2_HIT",
+      "entryPrice": 28168.75,
+      "stopLoss": 28143.5,
+      "tp1": 28206.75,
+      "tp2": 28224.25,
+      "riskReward1": 1.5,
+      "riskReward2": 2.2,
+      "confidence": 88,
+      "confidenceBreakdown": [
+        {
+          "label": "Structure Second Entry Long (2EL)",
+          "points": 30,
+          "maxPoints": 30
+        },
+        {
+          "label": "Pente de tendance EMA validée",
+          "points": 22,
+          "maxPoints": 22
+        },
+        {
+          "label": "Bougie de signal haussière",
+          "points": 20,
+          "maxPoints": 20
+        },
+        {
+          "label": "Proximité zone EMA (pullback sain)",
+          "points": 6,
+          "maxPoints": 18
+        },
+        {
+          "label": "Deuxième jambe de pullback propre",
+          "points": 10,
+          "maxPoints": 10
+        }
+      ],
+      "timestamp": 1798086540,
+      "detectedAt": "2026-12-24T04:29:00.000Z",
+      "resolvedAt": "2026-12-24T14:30:00.000Z",
+      "resolvedPrice": 28224.25,
+      "resultPoints": 55.5,
+      "theoreticalUsd": 1110,
+      "explanation": "Second Entry Long (2EL) validé en tendance haussière : 2ème tentative de reprise acheteuse au-dessus du plus haut précédent après pullback vers EMA21.",
+      "confirmations": [
+        "Pente EMA21 positive et structure haussière active",
+        "Pullback à deux jambes identifié (1EL puis 2EL)",
+        "Bougie de signal clôturant dans la moitié haute (51% corps)"
+      ],
+      "invalidationConditions": [
+        "Cassure franche du plus bas du pullback (28143.5)",
+        "Clôture durable sous EMA21"
+      ],
+      "source": "historical_scan",
+      "dataMode": "historical"
+    },
+    {
+      "id": "sig_NQ_1m_ict_SELL_1798085880",
+      "fingerprint": "NQ_1m_ict_SELL_1798085880",
+      "instrument": "NQ",
+      "timeframe": "1m",
+      "strategyId": "ict",
+      "strategyName": "ICT",
+      "direction": "SELL",
+      "stage": "CONFIRMED",
+      "outcome": "SL_HIT",
+      "entryPrice": 28151.25,
+      "stopLoss": 28161.75,
+      "tp1": 28135.5,
+      "tp2": 28125,
+      "riskReward1": 1.5,
+      "riskReward2": 2.5,
+      "confidence": 60,
+      "confidenceBreakdown": [
+        {
+          "label": "Liquidity Sweep validé",
+          "points": 25,
+          "maxPoints": 25
+        },
+        {
+          "label": "Rejection bougie / Displacement",
+          "points": 18,
+          "maxPoints": 18
+        },
+        {
+          "label": "Fair Value Gap (FVG)",
+          "points": 0,
+          "maxPoints": 18
+        },
+        {
+          "label": "Order Block aligné",
+          "points": 0,
+          "maxPoints": 16
+        },
+        {
+          "label": "Premium / Discount (50%)",
+          "points": 13,
+          "maxPoints": 13
+        },
+        {
+          "label": "Kill Zone horaire",
+          "points": 4,
+          "maxPoints": 10
+        }
+      ],
+      "timestamp": 1798085880,
+      "detectedAt": "2026-12-24T04:18:00.000Z",
+      "resolvedAt": "2026-12-24T04:20:00.000Z",
+      "resolvedPrice": 28161.75,
+      "resultPoints": -10.5,
+      "theoreticalUsd": -210,
+      "explanation": "Configuration ICT baissière : sweep BSL suivi d'une réintégration vendeuse en zone Premium.",
+      "confirmations": [
+        "Balayage de liquidité acheteuse (BSL) au-dessus de 28159",
+        "Clôture de rejet de 67% du range de la bougie",
+        "Exécution en zone Premium (> 50%)"
+      ],
+      "invalidationConditions": [
+        "Clôture franche au-dessus de 28161.75 (invalidation du sweep BSL)",
+        "Perte de structure (MSS opposé) avant d’atteindre le TP1"
+      ],
+      "source": "historical_scan",
+      "dataMode": "historical"
+    },
+    {
+      "id": "sig_NQ_1m_second_entry_BUY_1798085340",
+      "fingerprint": "NQ_1m_second_entry_BUY_1798085340",
+      "instrument": "NQ",
+      "timeframe": "1m",
+      "strategyId": "second_entry",
+      "strategyName": "Second Entry",
+      "direction": "BUY",
+      "stage": "CONFIRMED",
+      "outcome": "TP2_HIT",
+      "entryPrice": 28148.25,
+      "stopLoss": 28128.25,
+      "tp1": 28178.25,
+      "tp2": 28192.25,
+      "riskReward1": 1.5,
+      "riskReward2": 2.2,
+      "confidence": 99,
+      "confidenceBreakdown": [
+        {
+          "label": "Structure Second Entry Long (2EL)",
+          "points": 30,
+          "maxPoints": 30
+        },
+        {
+          "label": "Pente de tendance EMA validée",
+          "points": 22,
+          "maxPoints": 22
+        },
+        {
+          "label": "Bougie de signal haussière",
+          "points": 20,
+          "maxPoints": 20
+        },
+        {
+          "label": "Proximité zone EMA (pullback sain)",
+          "points": 18,
+          "maxPoints": 18
+        },
+        {
+          "label": "Deuxième jambe de pullback propre",
+          "points": 10,
+          "maxPoints": 10
+        }
+      ],
+      "timestamp": 1798085340,
+      "detectedAt": "2026-12-24T04:09:00.000Z",
+      "resolvedAt": "2026-12-24T14:30:00.000Z",
+      "resolvedPrice": 28192.25,
+      "resultPoints": 44,
+      "theoreticalUsd": 880,
+      "explanation": "Second Entry Long (2EL) validé en tendance haussière : 2ème tentative de reprise acheteuse au-dessus du plus haut précédent après pullback vers EMA21.",
+      "confirmations": [
+        "Pente EMA21 positive et structure haussière active",
+        "Pullback à deux jambes identifié (1EL puis 2EL)",
+        "Bougie de signal clôturant dans la moitié haute (61% corps)"
+      ],
+      "invalidationConditions": [
+        "Cassure franche du plus bas du pullback (28128.25)",
+        "Clôture durable sous EMA21"
+      ],
+      "source": "historical_scan",
+      "dataMode": "historical"
+    },
+    {
+      "id": "sig_NQ_1m_ict_SELL_1798084680",
+      "fingerprint": "NQ_1m_ict_SELL_1798084680",
+      "instrument": "NQ",
+      "timeframe": "1m",
+      "strategyId": "ict",
+      "strategyName": "ICT",
+      "direction": "SELL",
+      "stage": "CONFIRMED",
+      "outcome": "SL_HIT",
+      "entryPrice": 28139.25,
+      "stopLoss": 28148.75,
+      "tp1": 28125,
+      "tp2": 28115.5,
+      "riskReward1": 1.5,
+      "riskReward2": 2.5,
+      "confidence": 70,
+      "confidenceBreakdown": [
+        {
+          "label": "Liquidity Sweep validé",
+          "points": 25,
+          "maxPoints": 25
+        },
+        {
+          "label": "Rejection bougie / Displacement",
+          "points": 10,
+          "maxPoints": 18
+        },
+        {
+          "label": "Fair Value Gap (FVG)",
+          "points": 18,
+          "maxPoints": 18
+        },
+        {
+          "label": "Order Block aligné",
+          "points": 0,
+          "maxPoints": 16
+        },
+        {
+          "label": "Premium / Discount (50%)",
+          "points": 13,
+          "maxPoints": 13
+        },
+        {
+          "label": "Kill Zone horaire",
+          "points": 4,
+          "maxPoints": 10
+        }
+      ],
+      "timestamp": 1798084680,
+      "detectedAt": "2026-12-24T03:58:00.000Z",
+      "resolvedAt": "2026-12-24T04:06:00.000Z",
+      "resolvedPrice": 28148.75,
+      "resultPoints": -9.5,
+      "theoreticalUsd": -190,
+      "explanation": "Configuration ICT baissière : sweep BSL suivi d'une réintégration vendeuse en zone Premium avec FVG actif.",
+      "confirmations": [
+        "Balayage de liquidité acheteuse (BSL) au-dessus de 28145.5",
+        "Clôture de rejet de 40% du range de la bougie",
+        "Présence d’un Fair Value Gap directionnel récent",
+        "Exécution en zone Premium (> 50%)"
+      ],
+      "invalidationConditions": [
+        "Clôture franche au-dessus de 28148.75 (invalidation du sweep BSL)",
+        "Perte de structure (MSS opposé) avant d’atteindre le TP1"
+      ],
+      "source": "historical_scan",
+      "dataMode": "historical"
+    },
+    {
+      "id": "sig_NQ_1m_ict_SELL_1798080240",
+      "fingerprint": "NQ_1m_ict_SELL_1798080240",
+      "instrument": "NQ",
+      "timeframe": "1m",
+      "strategyId": "ict",
+      "strategyName": "ICT",
+      "direction": "SELL",
+      "stage": "CONFIRMED",
+      "outcome": "SL_HIT",
+      "entryPrice": 28122,
+      "stopLoss": 28134.75,
+      "tp1": 28103,
+      "tp2": 28090.25,
+      "riskReward1": 1.5,
+      "riskReward2": 2.5,
+      "confidence": 70,
+      "confidenceBreakdown": [
+        {
+          "label": "Liquidity Sweep validé",
+          "points": 25,
+          "maxPoints": 25
+        },
+        {
+          "label": "Rejection bougie / Displacement",
+          "points": 10,
+          "maxPoints": 18
+        },
+        {
+          "label": "Fair Value Gap (FVG)",
+          "points": 18,
+          "maxPoints": 18
+        },
+        {
+          "label": "Order Block aligné",
+          "points": 0,
+          "maxPoints": 16
+        },
+        {
+          "label": "Premium / Discount (50%)",
+          "points": 13,
+          "maxPoints": 13
+        },
+        {
+          "label": "Kill Zone horaire",
+          "points": 4,
+          "maxPoints": 10
+        }
+      ],
+      "timestamp": 1798080240,
+      "detectedAt": "2026-12-24T02:44:00.000Z",
+      "resolvedAt": "2026-12-24T02:45:00.000Z",
+      "resolvedPrice": 28134.75,
+      "resultPoints": -12.75,
+      "theoreticalUsd": -255,
+      "explanation": "Configuration ICT baissière : sweep BSL suivi d'une réintégration vendeuse en zone Premium avec FVG actif.",
+      "confirmations": [
+        "Balayage de liquidité acheteuse (BSL) au-dessus de 28130",
+        "Clôture de rejet de 34% du range de la bougie",
+        "Présence d’un Fair Value Gap directionnel récent",
+        "Exécution en zone Premium (> 50%)"
+      ],
+      "invalidationConditions": [
+        "Clôture franche au-dessus de 28134.75 (invalidation du sweep BSL)",
+        "Perte de structure (MSS opposé) avant d’atteindre le TP1"
+      ],
+      "source": "historical_scan",
+      "dataMode": "historical"
+    },
+    {
+      "id": "sig_NQ_1m_ict_BUY_1798077540",
+      "fingerprint": "NQ_1m_ict_BUY_1798077540",
+      "instrument": "NQ",
+      "timeframe": "1m",
+      "strategyId": "ict",
+      "strategyName": "ICT",
+      "direction": "BUY",
+      "stage": "CONFIRMED",
+      "outcome": "SL_HIT",
+      "entryPrice": 28126,
+      "stopLoss": 28112.75,
+      "tp1": 28146,
+      "tp2": 28159.25,
+      "riskReward1": 1.5,
+      "riskReward2": 2.5,
+      "confidence": 70,
+      "confidenceBreakdown": [
+        {
+          "label": "Liquidity Sweep validé",
+          "points": 25,
+          "maxPoints": 25
+        },
+        {
+          "label": "Rejection bougie / Displacement",
+          "points": 10,
+          "maxPoints": 18
+        },
+        {
+          "label": "Fair Value Gap (FVG)",
+          "points": 18,
+          "maxPoints": 18
+        },
+        {
+          "label": "Order Block aligné",
+          "points": 0,
+          "maxPoints": 16
+        },
+        {
+          "label": "Premium / Discount (50%)",
+          "points": 13,
+          "maxPoints": 13
+        },
+        {
+          "label": "Kill Zone horaire",
+          "points": 4,
+          "maxPoints": 10
+        }
+      ],
+      "timestamp": 1798077540,
+      "detectedAt": "2026-12-24T01:59:00.000Z",
+      "resolvedAt": "2026-12-24T02:00:00.000Z",
+      "resolvedPrice": 28112.75,
+      "resultPoints": -13.25,
+      "theoreticalUsd": -265,
+      "explanation": "Configuration ICT haussière : sweep SSL suivi d'une réintégration acheteuse en zone Discount avec FVG actif.",
+      "confirmations": [
+        "Balayage de liquidité vendeuse (SSL) sous 28123",
+        "Clôture de rejet de 14% du range de la bougie",
+        "Présence d’un Fair Value Gap directionnel récent",
+        "Exécution en zone Discount (< 50%)"
+      ],
+      "invalidationConditions": [
+        "Clôture franche sous 28112.75 (invalidation du sweep SSL)",
+        "Perte de structure (MSS opposé) avant d’atteindre le TP1"
+      ],
+      "source": "historical_scan",
+      "dataMode": "historical"
+    },
+    {
+      "id": "sig_NQ_1m_ict_SELL_1798076040",
+      "fingerprint": "NQ_1m_ict_SELL_1798076040",
+      "instrument": "NQ",
+      "timeframe": "1m",
+      "strategyId": "ict",
+      "strategyName": "ICT",
+      "direction": "SELL",
+      "stage": "CONFIRMED",
+      "outcome": "TP1_HIT",
+      "entryPrice": 28141.75,
+      "stopLoss": 28151,
+      "tp1": 28128,
+      "tp2": 28118.75,
+      "riskReward1": 1.5,
+      "riskReward2": 2.5,
+      "confidence": 70,
+      "confidenceBreakdown": [
+        {
+          "label": "Liquidity Sweep validé",
+          "points": 25,
+          "maxPoints": 25
+        },
+        {
+          "label": "Rejection bougie / Displacement",
+          "points": 10,
+          "maxPoints": 18
+        },
+        {
+          "label": "Fair Value Gap (FVG)",
+          "points": 18,
+          "maxPoints": 18
+        },
+        {
+          "label": "Order Block aligné",
+          "points": 0,
+          "maxPoints": 16
+        },
+        {
+          "label": "Premium / Discount (50%)",
+          "points": 13,
+          "maxPoints": 13
+        },
+        {
+          "label": "Kill Zone horaire",
+          "points": 4,
+          "maxPoints": 10
+        }
+      ],
+      "timestamp": 1798076040,
+      "detectedAt": "2026-12-24T01:34:00.000Z",
+      "resolvedAt": "2026-12-24T01:43:00.000Z",
+      "resolvedPrice": 28128,
+      "resultPoints": 13.75,
+      "theoreticalUsd": 275,
+      "explanation": "Configuration ICT baissière : sweep BSL suivi d'une réintégration vendeuse en zone Premium avec FVG actif.",
+      "confirmations": [
+        "Balayage de liquidité acheteuse (BSL) au-dessus de 28145.5",
+        "Clôture de rejet de 1% du range de la bougie",
+        "Présence d’un Fair Value Gap directionnel récent",
+        "Exécution en zone Premium (> 50%)"
+      ],
+      "invalidationConditions": [
+        "Clôture franche au-dessus de 28151 (invalidation du sweep BSL)",
+        "Perte de structure (MSS opposé) avant d’atteindre le TP1"
+      ],
+      "source": "historical_scan",
+      "dataMode": "historical"
+    },
+    {
+      "id": "sig_NQ_5m_ict_SELL_1798066800",
+      "fingerprint": "NQ_5m_ict_SELL_1798066800",
+      "instrument": "NQ",
+      "timeframe": "5m",
+      "strategyId": "ict",
+      "strategyName": "ICT",
+      "direction": "SELL",
+      "stage": "CONFIRMED",
+      "outcome": "SL_HIT",
+      "entryPrice": 28187.5,
+      "stopLoss": 28225.75,
+      "tp1": 28130.25,
+      "tp2": 28092,
+      "riskReward1": 1.5,
+      "riskReward2": 2.5,
+      "confidence": 60,
+      "confidenceBreakdown": [
+        {
+          "label": "Liquidity Sweep validé",
+          "points": 25,
+          "maxPoints": 25
+        },
+        {
+          "label": "Rejection bougie / Displacement",
+          "points": 18,
+          "maxPoints": 18
+        },
+        {
+          "label": "Fair Value Gap (FVG)",
+          "points": 0,
+          "maxPoints": 18
+        },
+        {
+          "label": "Order Block aligné",
+          "points": 0,
+          "maxPoints": 16
+        },
+        {
+          "label": "Premium / Discount (50%)",
+          "points": 13,
+          "maxPoints": 13
+        },
+        {
+          "label": "Kill Zone horaire",
+          "points": 4,
+          "maxPoints": 10
+        }
+      ],
+      "timestamp": 1798066800,
+      "detectedAt": "2026-12-23T23:00:00.000Z",
+      "resolvedAt": "2026-12-23T23:10:00.000Z",
+      "resolvedPrice": 28225.75,
+      "resultPoints": -38.25,
+      "theoreticalUsd": -765,
+      "explanation": "Configuration ICT baissière : sweep BSL suivi d'une réintégration vendeuse en zone Premium.",
+      "confirmations": [
+        "Balayage de liquidité acheteuse (BSL) au-dessus de 28205",
+        "Clôture de rejet de 73% du range de la bougie",
+        "Exécution en zone Premium (> 50%)"
+      ],
+      "invalidationConditions": [
+        "Clôture franche au-dessus de 28225.75 (invalidation du sweep BSL)",
+        "Perte de structure (MSS opposé) avant d’atteindre le TP1"
+      ],
+      "source": "historical_scan",
+      "dataMode": "historical"
+    },
+    {
+      "id": "sig_NQ_5m_ict_SELL_1798057500",
+      "fingerprint": "NQ_5m_ict_SELL_1798057500",
+      "instrument": "NQ",
+      "timeframe": "5m",
+      "strategyId": "ict",
+      "strategyName": "ICT",
+      "direction": "SELL",
+      "stage": "CONFIRMED",
+      "outcome": "SL_HIT",
+      "entryPrice": 28074.25,
+      "stopLoss": 28100,
+      "tp1": 28035.75,
+      "tp2": 28010,
+      "riskReward1": 1.5,
+      "riskReward2": 2.5,
+      "confidence": 60,
+      "confidenceBreakdown": [
+        {
+          "label": "Liquidity Sweep validé",
+          "points": 25,
+          "maxPoints": 25
+        },
+        {
+          "label": "Rejection bougie / Displacement",
+          "points": 18,
+          "maxPoints": 18
+        },
+        {
+          "label": "Fair Value Gap (FVG)",
+          "points": 0,
+          "maxPoints": 18
+        },
+        {
+          "label": "Order Block aligné",
+          "points": 0,
+          "maxPoints": 16
+        },
+        {
+          "label": "Premium / Discount (50%)",
+          "points": 13,
+          "maxPoints": 13
+        },
+        {
+          "label": "Kill Zone horaire",
+          "points": 4,
+          "maxPoints": 10
+        }
+      ],
+      "timestamp": 1798057500,
+      "detectedAt": "2026-12-23T20:25:00.000Z",
+      "resolvedAt": "2026-12-23T20:50:00.000Z",
+      "resolvedPrice": 28100,
+      "resultPoints": -25.75,
+      "theoreticalUsd": -515,
+      "explanation": "Configuration ICT baissière : sweep BSL suivi d'une réintégration vendeuse en zone Premium.",
+      "confirmations": [
+        "Balayage de liquidité acheteuse (BSL) au-dessus de 28093.25",
+        "Clôture de rejet de 68% du range de la bougie",
+        "Exécution en zone Premium (> 50%)"
+      ],
+      "invalidationConditions": [
+        "Clôture franche au-dessus de 28100 (invalidation du sweep BSL)",
+        "Perte de structure (MSS opposé) avant d’atteindre le TP1"
+      ],
+      "source": "historical_scan",
+      "dataMode": "historical"
+    },
+    {
+      "id": "sig_NQ_15m_ict_SELL_1798056900",
+      "fingerprint": "NQ_15m_ict_SELL_1798056900",
+      "instrument": "NQ",
+      "timeframe": "15m",
+      "strategyId": "ict",
+      "strategyName": "ICT",
+      "direction": "SELL",
+      "stage": "CONFIRMED",
+      "outcome": "SL_HIT",
+      "entryPrice": 28074.25,
+      "stopLoss": 28108,
+      "tp1": 28023.75,
+      "tp2": 27990,
+      "riskReward1": 1.5,
+      "riskReward2": 2.5,
+      "confidence": 60,
+      "confidenceBreakdown": [
+        {
+          "label": "Liquidity Sweep validé",
+          "points": 25,
+          "maxPoints": 25
+        },
+        {
+          "label": "Rejection bougie / Displacement",
+          "points": 18,
+          "maxPoints": 18
+        },
+        {
+          "label": "Fair Value Gap (FVG)",
+          "points": 0,
+          "maxPoints": 18
+        },
+        {
+          "label": "Order Block aligné",
+          "points": 0,
+          "maxPoints": 16
+        },
+        {
+          "label": "Premium / Discount (50%)",
+          "points": 13,
+          "maxPoints": 13
+        },
+        {
+          "label": "Kill Zone horaire",
+          "points": 4,
+          "maxPoints": 10
+        }
+      ],
+      "timestamp": 1798056900,
+      "detectedAt": "2026-12-23T20:15:00.000Z",
+      "resolvedAt": "2026-12-23T20:45:00.000Z",
+      "resolvedPrice": 28108,
+      "resultPoints": -33.75,
+      "theoreticalUsd": -675,
+      "explanation": "Configuration ICT baissière : sweep BSL suivi d'une réintégration vendeuse en zone Premium.",
+      "confirmations": [
+        "Balayage de liquidité acheteuse (BSL) au-dessus de 28089.5",
+        "Clôture de rejet de 53% du range de la bougie",
+        "Exécution en zone Premium (> 50%)"
+      ],
+      "invalidationConditions": [
+        "Clôture franche au-dessus de 28108 (invalidation du sweep BSL)",
+        "Perte de structure (MSS opposé) avant d’atteindre le TP1"
+      ],
+      "source": "historical_scan",
+      "dataMode": "historical"
+    },
+    {
+      "id": "sig_NQ_5m_ict_SELL_1798054500",
+      "fingerprint": "NQ_5m_ict_SELL_1798054500",
+      "instrument": "NQ",
+      "timeframe": "5m",
+      "strategyId": "ict",
+      "strategyName": "ICT",
+      "direction": "SELL",
+      "stage": "CONFIRMED",
+      "outcome": "SL_HIT",
+      "entryPrice": 28048.25,
+      "stopLoss": 28066.5,
+      "tp1": 28021,
+      "tp2": 28002.75,
+      "riskReward1": 1.5,
+      "riskReward2": 2.5,
+      "confidence": 66,
+      "confidenceBreakdown": [
+        {
+          "label": "Liquidity Sweep validé",
+          "points": 25,
+          "maxPoints": 25
+        },
+        {
+          "label": "Rejection bougie / Displacement",
+          "points": 18,
+          "maxPoints": 18
+        },
+        {
+          "label": "Fair Value Gap (FVG)",
+          "points": 0,
+          "maxPoints": 18
+        },
+        {
+          "label": "Order Block aligné",
+          "points": 0,
+          "maxPoints": 16
+        },
+        {
+          "label": "Premium / Discount (50%)",
+          "points": 13,
+          "maxPoints": 13
+        },
+        {
+          "label": "Kill Zone horaire",
+          "points": 10,
+          "maxPoints": 10
+        }
+      ],
+      "timestamp": 1798054500,
+      "detectedAt": "2026-12-23T19:35:00.000Z",
+      "resolvedAt": "2026-12-23T20:00:00.000Z",
+      "resolvedPrice": 28066.5,
+      "resultPoints": -18.25,
+      "theoreticalUsd": -365,
+      "explanation": "Configuration ICT baissière : sweep BSL suivi d'une réintégration vendeuse en zone Premium.",
+      "confirmations": [
+        "Balayage de liquidité acheteuse (BSL) au-dessus de 28057.5",
+        "Clôture de rejet de 57% du range de la bougie",
+        "Exécution en zone Premium (> 50%)",
+        "Fenêtre institutionnelle active : NY PM Kill Zone"
+      ],
+      "invalidationConditions": [
+        "Clôture franche au-dessus de 28066.5 (invalidation du sweep BSL)",
+        "Perte de structure (MSS opposé) avant d’atteindre le TP1"
+      ],
+      "source": "historical_scan",
+      "dataMode": "historical"
+    },
+    {
+      "id": "sig_NQ_15m_ict_SELL_1798047900",
+      "fingerprint": "NQ_15m_ict_SELL_1798047900",
+      "instrument": "NQ",
+      "timeframe": "15m",
+      "strategyId": "ict",
+      "strategyName": "ICT",
+      "direction": "SELL",
+      "stage": "CONFIRMED",
+      "outcome": "SL_HIT",
+      "entryPrice": 27998.75,
+      "stopLoss": 28050.5,
+      "tp1": 27921.25,
+      "tp2": 27869.5,
+      "riskReward1": 1.5,
+      "riskReward2": 2.5,
+      "confidence": 78,
+      "confidenceBreakdown": [
+        {
+          "label": "Liquidity Sweep validé",
+          "points": 25,
+          "maxPoints": 25
+        },
+        {
+          "label": "Rejection bougie / Displacement",
+          "points": 18,
+          "maxPoints": 18
+        },
+        {
+          "label": "Fair Value Gap (FVG)",
+          "points": 18,
+          "maxPoints": 18
+        },
+        {
+          "label": "Order Block aligné",
+          "points": 0,
+          "maxPoints": 16
+        },
+        {
+          "label": "Premium / Discount (50%)",
+          "points": 13,
+          "maxPoints": 13
+        },
+        {
+          "label": "Kill Zone horaire",
+          "points": 4,
+          "maxPoints": 10
+        }
+      ],
+      "timestamp": 1798047900,
+      "detectedAt": "2026-12-23T17:45:00.000Z",
+      "resolvedAt": "2026-12-23T18:30:00.000Z",
+      "resolvedPrice": 28050.5,
+      "resultPoints": -51.75,
+      "theoreticalUsd": -1035,
+      "explanation": "Configuration ICT baissière : sweep BSL suivi d'une réintégration vendeuse en zone Premium avec FVG actif.",
+      "confirmations": [
+        "Balayage de liquidité acheteuse (BSL) au-dessus de 28024",
+        "Clôture de rejet de 46% du range de la bougie",
+        "Présence d’un Fair Value Gap directionnel récent",
+        "Exécution en zone Premium (> 50%)"
+      ],
+      "invalidationConditions": [
+        "Clôture franche au-dessus de 28050.5 (invalidation du sweep BSL)",
+        "Perte de structure (MSS opposé) avant d’atteindre le TP1"
+      ],
+      "source": "historical_scan",
+      "dataMode": "historical"
+    },
+    {
+      "id": "sig_NQ_5m_ict_SELL_1798047000",
+      "fingerprint": "NQ_5m_ict_SELL_1798047000",
+      "instrument": "NQ",
+      "timeframe": "5m",
+      "strategyId": "ict",
+      "strategyName": "ICT",
+      "direction": "SELL",
+      "stage": "CONFIRMED",
+      "outcome": "SL_HIT",
+      "entryPrice": 27954.5,
+      "stopLoss": 27974.75,
+      "tp1": 27924.25,
+      "tp2": 27904,
+      "riskReward1": 1.5,
+      "riskReward2": 2.5,
+      "confidence": 60,
+      "confidenceBreakdown": [
+        {
+          "label": "Liquidity Sweep validé",
+          "points": 25,
+          "maxPoints": 25
+        },
+        {
+          "label": "Rejection bougie / Displacement",
+          "points": 18,
+          "maxPoints": 18
+        },
+        {
+          "label": "Fair Value Gap (FVG)",
+          "points": 0,
+          "maxPoints": 18
+        },
+        {
+          "label": "Order Block aligné",
+          "points": 0,
+          "maxPoints": 16
+        },
+        {
+          "label": "Premium / Discount (50%)",
+          "points": 13,
+          "maxPoints": 13
+        },
+        {
+          "label": "Kill Zone horaire",
+          "points": 4,
+          "maxPoints": 10
+        }
+      ],
+      "timestamp": 1798047000,
+      "detectedAt": "2026-12-23T17:30:00.000Z",
+      "resolvedAt": "2026-12-23T17:35:00.000Z",
+      "resolvedPrice": 27974.75,
+      "resultPoints": -20.25,
+      "theoreticalUsd": -405,
+      "explanation": "Configuration ICT baissière : sweep BSL suivi d'une réintégration vendeuse en zone Premium.",
+      "confirmations": [
+        "Balayage de liquidité acheteuse (BSL) au-dessus de 27963.25",
+        "Clôture de rejet de 56% du range de la bougie",
+        "Exécution en zone Premium (> 50%)"
+      ],
+      "invalidationConditions": [
+        "Clôture franche au-dessus de 27974.75 (invalidation du sweep BSL)",
+        "Perte de structure (MSS opposé) avant d’atteindre le TP1"
+      ],
+      "source": "historical_scan",
+      "dataMode": "historical"
+    },
+    {
+      "id": "sig_NQ_5m_ict_SELL_1798037400",
+      "fingerprint": "NQ_5m_ict_SELL_1798037400",
+      "instrument": "NQ",
+      "timeframe": "5m",
+      "strategyId": "ict",
+      "strategyName": "ICT",
+      "direction": "SELL",
+      "stage": "CONFIRMED",
+      "outcome": "SL_HIT",
+      "entryPrice": 27926,
+      "stopLoss": 27993,
+      "tp1": 27825.5,
+      "tp2": 27758.5,
+      "riskReward1": 1.5,
+      "riskReward2": 2.5,
+      "confidence": 84,
+      "confidenceBreakdown": [
+        {
+          "label": "Liquidity Sweep validé",
+          "points": 25,
+          "maxPoints": 25
+        },
+        {
+          "label": "Rejection bougie / Displacement",
+          "points": 18,
+          "maxPoints": 18
+        },
+        {
+          "label": "Fair Value Gap (FVG)",
+          "points": 18,
+          "maxPoints": 18
+        },
+        {
+          "label": "Order Block aligné",
+          "points": 0,
+          "maxPoints": 16
+        },
+        {
+          "label": "Premium / Discount (50%)",
+          "points": 13,
+          "maxPoints": 13
+        },
+        {
+          "label": "Kill Zone horaire",
+          "points": 10,
+          "maxPoints": 10
+        }
+      ],
+      "timestamp": 1798037400,
+      "detectedAt": "2026-12-23T14:50:00.000Z",
+      "resolvedAt": "2026-12-23T15:00:00.000Z",
+      "resolvedPrice": 27993,
+      "resultPoints": -67,
+      "theoreticalUsd": -1340,
+      "explanation": "Configuration ICT baissière : sweep BSL suivi d'une réintégration vendeuse en zone Premium avec FVG actif.",
+      "confirmations": [
+        "Balayage de liquidité acheteuse (BSL) au-dessus de 27974.75",
+        "Clôture de rejet de 57% du range de la bougie",
+        "Présence d’un Fair Value Gap directionnel récent",
+        "Exécution en zone Premium (> 50%)",
+        "Fenêtre institutionnelle active : NY AM Kill Zone"
+      ],
+      "invalidationConditions": [
+        "Clôture franche au-dessus de 27993 (invalidation du sweep BSL)",
+        "Perte de structure (MSS opposé) avant d’atteindre le TP1"
+      ],
+      "source": "historical_scan",
+      "dataMode": "historical"
+    },
+    {
+      "id": "sig_NQ_15m_ict_BUY_1798036200",
+      "fingerprint": "NQ_15m_ict_BUY_1798036200",
+      "instrument": "NQ",
+      "timeframe": "15m",
+      "strategyId": "ict",
+      "strategyName": "ICT",
+      "direction": "BUY",
+      "stage": "CONFIRMED",
+      "outcome": "TP1_HIT",
+      "entryPrice": 27958.25,
+      "stopLoss": 27680,
+      "tp1": 28375.75,
+      "tp2": 28654,
+      "riskReward1": 1.5,
+      "riskReward2": 2.5,
+      "confidence": 72,
+      "confidenceBreakdown": [
+        {
+          "label": "Liquidity Sweep validé",
+          "points": 25,
+          "maxPoints": 25
+        },
+        {
+          "label": "Rejection bougie / Displacement",
+          "points": 18,
+          "maxPoints": 18
+        },
+        {
+          "label": "Fair Value Gap (FVG)",
+          "points": 0,
+          "maxPoints": 18
+        },
+        {
+          "label": "Order Block aligné",
+          "points": 16,
+          "maxPoints": 16
+        },
+        {
+          "label": "Premium / Discount (50%)",
+          "points": 3,
+          "maxPoints": 13
+        },
+        {
+          "label": "Kill Zone horaire",
+          "points": 10,
+          "maxPoints": 10
+        }
+      ],
+      "timestamp": 1798036200,
+      "detectedAt": "2026-12-23T14:30:00.000Z",
+      "resolvedPrice": 28375.75,
+      "resultPoints": 417.5,
+      "theoreticalUsd": 8350,
+      "explanation": "Configuration ICT haussière : sweep SSL suivi d'une réintégration acheteuse en zone équilibre.",
+      "confirmations": [
+        "Balayage de liquidité vendeuse (SSL) sous 27727",
+        "Clôture de rejet de 70% du range de la bougie",
+        "Supporté par un Order Block institutionnel non mitigé",
+        "Fenêtre institutionnelle active : NY AM Kill Zone"
+      ],
+      "invalidationConditions": [
+        "Clôture franche sous 27680 (invalidation du sweep SSL)",
+        "Perte de structure (MSS opposé) avant d’atteindre le TP1"
+      ],
+      "source": "historical_scan",
+      "dataMode": "historical"
+    },
+    {
+      "id": "sig_NQ_5m_ict_BUY_1798025400",
+      "fingerprint": "NQ_5m_ict_BUY_1798025400",
+      "instrument": "NQ",
+      "timeframe": "5m",
+      "strategyId": "ict",
+      "strategyName": "ICT",
+      "direction": "BUY",
+      "stage": "CONFIRMED",
+      "outcome": "SL_HIT",
+      "entryPrice": 27814.75,
+      "stopLoss": 27797.5,
+      "tp1": 27840.75,
+      "tp2": 27858,
+      "riskReward1": 1.5,
+      "riskReward2": 2.5,
+      "confidence": 70,
+      "confidenceBreakdown": [
+        {
+          "label": "Liquidity Sweep validé",
+          "points": 25,
+          "maxPoints": 25
+        },
+        {
+          "label": "Rejection bougie / Displacement",
+          "points": 10,
+          "maxPoints": 18
+        },
+        {
+          "label": "Fair Value Gap (FVG)",
+          "points": 18,
+          "maxPoints": 18
+        },
+        {
+          "label": "Order Block aligné",
+          "points": 0,
+          "maxPoints": 16
+        },
+        {
+          "label": "Premium / Discount (50%)",
+          "points": 13,
+          "maxPoints": 13
+        },
+        {
+          "label": "Kill Zone horaire",
+          "points": 4,
+          "maxPoints": 10
+        }
+      ],
+      "timestamp": 1798025400,
+      "detectedAt": "2026-12-23T11:30:00.000Z",
+      "resolvedAt": "2026-12-23T11:55:00.000Z",
+      "resolvedPrice": 27797.5,
+      "resultPoints": -17.25,
+      "theoreticalUsd": -345,
+      "explanation": "Configuration ICT haussière : sweep SSL suivi d'une réintégration acheteuse en zone Discount avec FVG actif.",
+      "confirmations": [
+        "Balayage de liquidité vendeuse (SSL) sous 27808.25",
+        "Clôture de rejet de 16% du range de la bougie",
+        "Présence d’un Fair Value Gap directionnel récent",
+        "Exécution en zone Discount (< 50%)"
+      ],
+      "invalidationConditions": [
+        "Clôture franche sous 27797.5 (invalidation du sweep SSL)",
+        "Perte de structure (MSS opposé) avant d’atteindre le TP1"
+      ],
+      "source": "historical_scan",
+      "dataMode": "historical"
+    },
+    {
+      "id": "sig_NQ_5m_ict_BUY_1798007700",
+      "fingerprint": "NQ_5m_ict_BUY_1798007700",
+      "instrument": "NQ",
+      "timeframe": "5m",
+      "strategyId": "ict",
+      "strategyName": "ICT",
+      "direction": "BUY",
+      "stage": "CONFIRMED",
+      "outcome": "TP2_HIT",
+      "entryPrice": 27680.25,
+      "stopLoss": 27644.25,
+      "tp1": 27734.25,
+      "tp2": 27770.25,
+      "riskReward1": 1.5,
+      "riskReward2": 2.5,
+      "confidence": 70,
+      "confidenceBreakdown": [
+        {
+          "label": "Liquidity Sweep validé",
+          "points": 25,
+          "maxPoints": 25
+        },
+        {
+          "label": "Rejection bougie / Displacement",
+          "points": 10,
+          "maxPoints": 18
+        },
+        {
+          "label": "Fair Value Gap (FVG)",
+          "points": 18,
+          "maxPoints": 18
+        },
+        {
+          "label": "Order Block aligné",
+          "points": 0,
+          "maxPoints": 16
+        },
+        {
+          "label": "Premium / Discount (50%)",
+          "points": 13,
+          "maxPoints": 13
+        },
+        {
+          "label": "Kill Zone horaire",
+          "points": 4,
+          "maxPoints": 10
+        }
+      ],
+      "timestamp": 1798007700,
+      "detectedAt": "2026-12-23T06:35:00.000Z",
+      "resolvedAt": "2026-12-23T07:15:00.000Z",
+      "resolvedPrice": 27770.25,
+      "resultPoints": 90,
+      "theoreticalUsd": 1800,
+      "explanation": "Configuration ICT haussière : sweep SSL suivi d'une réintégration acheteuse en zone Discount avec FVG actif.",
+      "confirmations": [
+        "Balayage de liquidité vendeuse (SSL) sous 27656",
+        "Clôture de rejet de 23% du range de la bougie",
+        "Présence d’un Fair Value Gap directionnel récent",
+        "Exécution en zone Discount (< 50%)"
+      ],
+      "invalidationConditions": [
+        "Clôture franche sous 27644.25 (invalidation du sweep SSL)",
+        "Perte de structure (MSS opposé) avant d’atteindre le TP1"
+      ],
+      "source": "historical_scan",
+      "dataMode": "historical"
+    },
+    {
+      "id": "sig_NQ_15m_ict_BUY_1797993000",
+      "fingerprint": "NQ_15m_ict_BUY_1797993000",
+      "instrument": "NQ",
+      "timeframe": "15m",
+      "strategyId": "ict",
+      "strategyName": "ICT",
+      "direction": "BUY",
+      "stage": "CONFIRMED",
+      "outcome": "TP2_HIT",
+      "entryPrice": 27649,
+      "stopLoss": 27563,
+      "tp1": 27778,
+      "tp2": 27864,
+      "riskReward1": 1.5,
+      "riskReward2": 2.5,
+      "confidence": 70,
+      "confidenceBreakdown": [
+        {
+          "label": "Liquidity Sweep validé",
+          "points": 25,
+          "maxPoints": 25
+        },
+        {
+          "label": "Rejection bougie / Displacement",
+          "points": 10,
+          "maxPoints": 18
+        },
+        {
+          "label": "Fair Value Gap (FVG)",
+          "points": 18,
+          "maxPoints": 18
+        },
+        {
+          "label": "Order Block aligné",
+          "points": 0,
+          "maxPoints": 16
+        },
+        {
+          "label": "Premium / Discount (50%)",
+          "points": 13,
+          "maxPoints": 13
+        },
+        {
+          "label": "Kill Zone horaire",
+          "points": 4,
+          "maxPoints": 10
+        }
+      ],
+      "timestamp": 1797993000,
+      "detectedAt": "2026-12-23T02:30:00.000Z",
+      "resolvedAt": "2026-12-23T07:45:00.000Z",
+      "resolvedPrice": 27864,
+      "resultPoints": 215,
+      "theoreticalUsd": 4300,
+      "explanation": "Configuration ICT haussière : sweep SSL suivi d'une réintégration acheteuse en zone Discount avec FVG actif.",
+      "confirmations": [
+        "Balayage de liquidité vendeuse (SSL) sous 27605.25",
+        "Clôture de rejet de 40% du range de la bougie",
+        "Présence d’un Fair Value Gap directionnel récent",
+        "Exécution en zone Discount (< 50%)"
+      ],
+      "invalidationConditions": [
+        "Clôture franche sous 27563 (invalidation du sweep SSL)",
+        "Perte de structure (MSS opposé) avant d’atteindre le TP1"
+      ],
+      "source": "historical_scan",
+      "dataMode": "historical"
+    },
+    {
+      "id": "sig_NQ_5m_ict_BUY_1797984000",
+      "fingerprint": "NQ_5m_ict_BUY_1797984000",
+      "instrument": "NQ",
+      "timeframe": "5m",
+      "strategyId": "ict",
+      "strategyName": "ICT",
+      "direction": "BUY",
+      "stage": "CONFIRMED",
+      "outcome": "SL_HIT",
+      "entryPrice": 27873,
+      "stopLoss": 27838.75,
+      "tp1": 27924.5,
+      "tp2": 27958.75,
+      "riskReward1": 1.5,
+      "riskReward2": 2.5,
+      "confidence": 70,
+      "confidenceBreakdown": [
+        {
+          "label": "Liquidity Sweep validé",
+          "points": 25,
+          "maxPoints": 25
+        },
+        {
+          "label": "Rejection bougie / Displacement",
+          "points": 10,
+          "maxPoints": 18
+        },
+        {
+          "label": "Fair Value Gap (FVG)",
+          "points": 18,
+          "maxPoints": 18
+        },
+        {
+          "label": "Order Block aligné",
+          "points": 0,
+          "maxPoints": 16
+        },
+        {
+          "label": "Premium / Discount (50%)",
+          "points": 13,
+          "maxPoints": 13
+        },
+        {
+          "label": "Kill Zone horaire",
+          "points": 4,
+          "maxPoints": 10
+        }
+      ],
+      "timestamp": 1797984000,
+      "detectedAt": "2026-12-23T00:00:00.000Z",
+      "resolvedAt": "2026-12-23T01:00:00.000Z",
+      "resolvedPrice": 27838.75,
+      "resultPoints": -34.25,
+      "theoreticalUsd": -685,
+      "explanation": "Configuration ICT haussière : sweep SSL suivi d'une réintégration acheteuse en zone Discount avec FVG actif.",
+      "confirmations": [
+        "Balayage de liquidité vendeuse (SSL) sous 27851.75",
+        "Clôture de rejet de 31% du range de la bougie",
+        "Présence d’un Fair Value Gap directionnel récent",
+        "Exécution en zone Discount (< 50%)"
+      ],
+      "invalidationConditions": [
+        "Clôture franche sous 27838.75 (invalidation du sweep SSL)",
+        "Perte de structure (MSS opposé) avant d’atteindre le TP1"
+      ],
+      "source": "historical_scan",
+      "dataMode": "historical"
+    },
+    {
+      "id": "sig_NQ_15m_ict_BUY_1797960600",
+      "fingerprint": "NQ_15m_ict_BUY_1797960600",
+      "instrument": "NQ",
+      "timeframe": "15m",
+      "strategyId": "ict",
+      "strategyName": "ICT",
+      "direction": "BUY",
+      "stage": "CONFIRMED",
+      "outcome": "TP2_HIT",
+      "entryPrice": 27652.25,
+      "stopLoss": 27553.5,
+      "tp1": 27800.5,
+      "tp2": 27899.25,
+      "riskReward1": 1.5,
+      "riskReward2": 2.5,
+      "confidence": 78,
+      "confidenceBreakdown": [
+        {
+          "label": "Liquidity Sweep validé",
+          "points": 25,
+          "maxPoints": 25
+        },
+        {
+          "label": "Rejection bougie / Displacement",
+          "points": 18,
+          "maxPoints": 18
+        },
+        {
+          "label": "Fair Value Gap (FVG)",
+          "points": 18,
+          "maxPoints": 18
+        },
+        {
+          "label": "Order Block aligné",
+          "points": 0,
+          "maxPoints": 16
+        },
+        {
+          "label": "Premium / Discount (50%)",
+          "points": 13,
+          "maxPoints": 13
+        },
+        {
+          "label": "Kill Zone horaire",
+          "points": 4,
+          "maxPoints": 10
+        }
+      ],
+      "timestamp": 1797960600,
+      "detectedAt": "2026-12-22T17:30:00.000Z",
+      "resolvedAt": "2026-12-22T23:00:00.000Z",
+      "resolvedPrice": 27899.25,
+      "resultPoints": 247,
+      "theoreticalUsd": 4940,
+      "explanation": "Configuration ICT haussière : sweep SSL suivi d'une réintégration acheteuse en zone Discount avec FVG actif.",
+      "confirmations": [
+        "Balayage de liquidité vendeuse (SSL) sous 27581",
+        "Clôture de rejet de 91% du range de la bougie",
+        "Présence d’un Fair Value Gap directionnel récent",
+        "Exécution en zone Discount (< 50%)"
+      ],
+      "invalidationConditions": [
+        "Clôture franche sous 27553.5 (invalidation du sweep SSL)",
+        "Perte de structure (MSS opposé) avant d’atteindre le TP1"
+      ],
+      "source": "historical_scan",
+      "dataMode": "historical"
+    },
+    {
+      "id": "sig_NQ_15m_ict_BUY_1797945300",
+      "fingerprint": "NQ_15m_ict_BUY_1797945300",
+      "instrument": "NQ",
+      "timeframe": "15m",
+      "strategyId": "ict",
+      "strategyName": "ICT",
+      "direction": "BUY",
+      "stage": "CONFIRMED",
+      "outcome": "TP2_HIT",
+      "entryPrice": 27748,
+      "stopLoss": 27698.75,
+      "tp1": 27822,
+      "tp2": 27871.25,
+      "riskReward1": 1.5,
+      "riskReward2": 2.5,
+      "confidence": 60,
+      "confidenceBreakdown": [
+        {
+          "label": "Liquidity Sweep validé",
+          "points": 25,
+          "maxPoints": 25
+        },
+        {
+          "label": "Rejection bougie / Displacement",
+          "points": 18,
+          "maxPoints": 18
+        },
+        {
+          "label": "Fair Value Gap (FVG)",
+          "points": 0,
+          "maxPoints": 18
+        },
+        {
+          "label": "Order Block aligné",
+          "points": 0,
+          "maxPoints": 16
+        },
+        {
+          "label": "Premium / Discount (50%)",
+          "points": 13,
+          "maxPoints": 13
+        },
+        {
+          "label": "Kill Zone horaire",
+          "points": 4,
+          "maxPoints": 10
+        }
+      ],
+      "timestamp": 1797945300,
+      "detectedAt": "2026-12-22T13:15:00.000Z",
+      "resolvedAt": "2026-12-22T14:15:00.000Z",
+      "resolvedPrice": 27871.25,
+      "resultPoints": 123.25,
+      "theoreticalUsd": 2465,
+      "explanation": "Configuration ICT haussière : sweep SSL suivi d'une réintégration acheteuse en zone Discount.",
+      "confirmations": [
+        "Balayage de liquidité vendeuse (SSL) sous 27715.75",
+        "Clôture de rejet de 51% du range de la bougie",
+        "Exécution en zone Discount (< 50%)"
+      ],
+      "invalidationConditions": [
+        "Clôture franche sous 27698.75 (invalidation du sweep SSL)",
+        "Perte de structure (MSS opposé) avant d’atteindre le TP1"
+      ],
+      "source": "historical_scan",
+      "dataMode": "historical"
+    },
+    {
+      "id": "sig_NQ_15m_ict_BUY_1797934500",
+      "fingerprint": "NQ_15m_ict_BUY_1797934500",
+      "instrument": "NQ",
+      "timeframe": "15m",
+      "strategyId": "ict",
+      "strategyName": "ICT",
+      "direction": "BUY",
+      "stage": "CONFIRMED",
+      "outcome": "SL_HIT",
+      "entryPrice": 27867.75,
+      "stopLoss": 27814.25,
+      "tp1": 27948,
+      "tp2": 28001.5,
+      "riskReward1": 1.5,
+      "riskReward2": 2.5,
+      "confidence": 60,
+      "confidenceBreakdown": [
+        {
+          "label": "Liquidity Sweep validé",
+          "points": 25,
+          "maxPoints": 25
+        },
+        {
+          "label": "Rejection bougie / Displacement",
+          "points": 18,
+          "maxPoints": 18
+        },
+        {
+          "label": "Fair Value Gap (FVG)",
+          "points": 0,
+          "maxPoints": 18
+        },
+        {
+          "label": "Order Block aligné",
+          "points": 0,
+          "maxPoints": 16
+        },
+        {
+          "label": "Premium / Discount (50%)",
+          "points": 13,
+          "maxPoints": 13
+        },
+        {
+          "label": "Kill Zone horaire",
+          "points": 4,
+          "maxPoints": 10
+        }
+      ],
+      "timestamp": 1797934500,
+      "detectedAt": "2026-12-22T10:15:00.000Z",
+      "resolvedAt": "2026-12-22T12:00:00.000Z",
+      "resolvedPrice": 27814.25,
+      "resultPoints": -53.5,
+      "theoreticalUsd": -1070,
+      "explanation": "Configuration ICT haussière : sweep SSL suivi d'une réintégration acheteuse en zone Discount.",
+      "confirmations": [
+        "Balayage de liquidité vendeuse (SSL) sous 27841.75",
+        "Clôture de rejet de 53% du range de la bougie",
+        "Exécution en zone Discount (< 50%)"
+      ],
+      "invalidationConditions": [
+        "Clôture franche sous 27814.25 (invalidation du sweep SSL)",
+        "Perte de structure (MSS opposé) avant d’atteindre le TP1"
+      ],
+      "source": "historical_scan",
+      "dataMode": "historical"
+    },
+    {
+      "id": "sig_NQ_15m_ict_SELL_1797863400",
+      "fingerprint": "NQ_15m_ict_SELL_1797863400",
+      "instrument": "NQ",
+      "timeframe": "15m",
+      "strategyId": "ict",
+      "strategyName": "ICT",
+      "direction": "SELL",
+      "stage": "CONFIRMED",
+      "outcome": "EXPIRED",
+      "entryPrice": 28130,
+      "stopLoss": 28351,
+      "tp1": 27798.5,
+      "tp2": 27577.5,
+      "riskReward1": 1.5,
+      "riskReward2": 2.5,
+      "confidence": 74,
+      "confidenceBreakdown": [
+        {
+          "label": "Liquidity Sweep validé",
+          "points": 25,
+          "maxPoints": 25
+        },
+        {
+          "label": "Rejection bougie / Displacement",
+          "points": 18,
+          "maxPoints": 18
+        },
+        {
+          "label": "Fair Value Gap (FVG)",
+          "points": 18,
+          "maxPoints": 18
+        },
+        {
+          "label": "Order Block aligné",
+          "points": 0,
+          "maxPoints": 16
+        },
+        {
+          "label": "Premium / Discount (50%)",
+          "points": 3,
+          "maxPoints": 13
+        },
+        {
+          "label": "Kill Zone horaire",
+          "points": 10,
+          "maxPoints": 10
+        }
+      ],
+      "timestamp": 1797863400,
+      "detectedAt": "2026-12-21T14:30:00.000Z",
+      "resolvedAt": "2026-12-24T18:14:59.000Z",
+      "resolvedPrice": 28246.5,
+      "resultPoints": -116.5,
+      "theoreticalUsd": -2330,
+      "explanation": "Configuration ICT baissière : sweep BSL suivi d'une réintégration vendeuse en zone équilibre avec FVG actif.",
+      "confirmations": [
+        "Balayage de liquidité acheteuse (BSL) au-dessus de 28322",
+        "Clôture de rejet de 61% du range de la bougie",
+        "Présence d’un Fair Value Gap directionnel récent",
+        "Fenêtre institutionnelle active : NY AM Kill Zone"
+      ],
+      "invalidationConditions": [
+        "Clôture franche au-dessus de 28351 (invalidation du sweep BSL)",
+        "Perte de structure (MSS opposé) avant d’atteindre le TP1"
+      ],
+      "source": "historical_scan",
+      "dataMode": "historical"
+    },
+    {
+      "id": "sig_NQ_15m_ict_BUY_1797816600",
+      "fingerprint": "NQ_15m_ict_BUY_1797816600",
+      "instrument": "NQ",
+      "timeframe": "15m",
+      "strategyId": "ict",
+      "strategyName": "ICT",
+      "direction": "BUY",
+      "stage": "CONFIRMED",
+      "outcome": "TP2_HIT",
+      "entryPrice": 28028.25,
+      "stopLoss": 27969.25,
+      "tp1": 28116.75,
+      "tp2": 28175.75,
+      "riskReward1": 1.5,
+      "riskReward2": 2.5,
+      "confidence": 70,
+      "confidenceBreakdown": [
+        {
+          "label": "Liquidity Sweep validé",
+          "points": 25,
+          "maxPoints": 25
+        },
+        {
+          "label": "Rejection bougie / Displacement",
+          "points": 10,
+          "maxPoints": 18
+        },
+        {
+          "label": "Fair Value Gap (FVG)",
+          "points": 18,
+          "maxPoints": 18
+        },
+        {
+          "label": "Order Block aligné",
+          "points": 0,
+          "maxPoints": 16
+        },
+        {
+          "label": "Premium / Discount (50%)",
+          "points": 13,
+          "maxPoints": 13
+        },
+        {
+          "label": "Kill Zone horaire",
+          "points": 4,
+          "maxPoints": 10
+        }
+      ],
+      "timestamp": 1797816600,
+      "detectedAt": "2026-12-21T01:30:00.000Z",
+      "resolvedAt": "2026-12-21T02:15:00.000Z",
+      "resolvedPrice": 28175.75,
+      "resultPoints": 147.5,
+      "theoreticalUsd": 2950,
+      "explanation": "Configuration ICT haussière : sweep SSL suivi d'une réintégration acheteuse en zone Discount avec FVG actif.",
+      "confirmations": [
+        "Balayage de liquidité vendeuse (SSL) sous 28012",
+        "Clôture de rejet de 8% du range de la bougie",
+        "Présence d’un Fair Value Gap directionnel récent",
+        "Exécution en zone Discount (< 50%)"
+      ],
+      "invalidationConditions": [
+        "Clôture franche sous 27969.25 (invalidation du sweep SSL)",
+        "Perte de structure (MSS opposé) avant d’atteindre le TP1"
+      ],
+      "source": "historical_scan",
+      "dataMode": "historical"
+    },
+    {
+      "id": "sig_NQ_15m_ict_SELL_1797624000",
+      "fingerprint": "NQ_15m_ict_SELL_1797624000",
+      "instrument": "NQ",
+      "timeframe": "15m",
+      "strategyId": "ict",
+      "strategyName": "ICT",
+      "direction": "SELL",
+      "stage": "CONFIRMED",
+      "outcome": "SL_HIT",
+      "entryPrice": 28073.75,
+      "stopLoss": 28132.5,
+      "tp1": 27985.75,
+      "tp2": 27927,
+      "riskReward1": 1.5,
+      "riskReward2": 2.5,
+      "confidence": 60,
+      "confidenceBreakdown": [
+        {
+          "label": "Liquidity Sweep validé",
+          "points": 25,
+          "maxPoints": 25
+        },
+        {
+          "label": "Rejection bougie / Displacement",
+          "points": 18,
+          "maxPoints": 18
+        },
+        {
+          "label": "Fair Value Gap (FVG)",
+          "points": 0,
+          "maxPoints": 18
+        },
+        {
+          "label": "Order Block aligné",
+          "points": 0,
+          "maxPoints": 16
+        },
+        {
+          "label": "Premium / Discount (50%)",
+          "points": 13,
+          "maxPoints": 13
+        },
+        {
+          "label": "Kill Zone horaire",
+          "points": 4,
+          "maxPoints": 10
+        }
+      ],
+      "timestamp": 1797624000,
+      "detectedAt": "2026-12-18T20:00:00.000Z",
+      "resolvedAt": "2026-12-18T20:45:00.000Z",
+      "resolvedPrice": 28132.5,
+      "resultPoints": -58.75,
+      "theoreticalUsd": -1175,
+      "explanation": "Configuration ICT baissière : sweep BSL suivi d'une réintégration vendeuse en zone Premium.",
+      "confirmations": [
+        "Balayage de liquidité acheteuse (BSL) au-dessus de 28104.25",
+        "Clôture de rejet de 69% du range de la bougie",
+        "Exécution en zone Premium (> 50%)"
+      ],
+      "invalidationConditions": [
+        "Clôture franche au-dessus de 28132.5 (invalidation du sweep BSL)",
+        "Perte de structure (MSS opposé) avant d’atteindre le TP1"
+      ],
+      "source": "historical_scan",
+      "dataMode": "historical"
+    },
+    {
+      "id": "sig_NQ_15m_ict_BUY_1797601500",
+      "fingerprint": "NQ_15m_ict_BUY_1797601500",
+      "instrument": "NQ",
+      "timeframe": "15m",
+      "strategyId": "ict",
+      "strategyName": "ICT",
+      "direction": "BUY",
+      "stage": "CONFIRMED",
+      "outcome": "TP1_HIT",
+      "entryPrice": 27531.25,
+      "stopLoss": 27463,
+      "tp1": 27633.75,
+      "tp2": 27702,
+      "riskReward1": 1.5,
+      "riskReward2": 2.5,
+      "confidence": 99,
+      "confidenceBreakdown": [
+        {
+          "label": "Liquidity Sweep validé",
+          "points": 25,
+          "maxPoints": 25
+        },
+        {
+          "label": "Rejection bougie / Displacement",
+          "points": 18,
+          "maxPoints": 18
+        },
+        {
+          "label": "Fair Value Gap (FVG)",
+          "points": 18,
+          "maxPoints": 18
+        },
+        {
+          "label": "Order Block aligné",
+          "points": 16,
+          "maxPoints": 16
+        },
+        {
+          "label": "Premium / Discount (50%)",
+          "points": 13,
+          "maxPoints": 13
+        },
+        {
+          "label": "Kill Zone horaire",
+          "points": 10,
+          "maxPoints": 10
+        }
+      ],
+      "timestamp": 1797601500,
+      "detectedAt": "2026-12-18T13:45:00.000Z",
+      "resolvedAt": "2026-12-18T14:15:00.000Z",
+      "resolvedPrice": 27633.75,
+      "resultPoints": 102.5,
+      "theoreticalUsd": 2050,
+      "explanation": "Configuration ICT haussière : sweep SSL suivi d'une réintégration acheteuse en zone Discount avec FVG actif.",
+      "confirmations": [
+        "Balayage de liquidité vendeuse (SSL) sous 27484",
+        "Clôture de rejet de 61% du range de la bougie",
+        "Présence d’un Fair Value Gap directionnel récent",
+        "Supporté par un Order Block institutionnel non mitigé",
+        "Exécution en zone Discount (< 50%)",
+        "Fenêtre institutionnelle active : NY AM Kill Zone"
+      ],
+      "invalidationConditions": [
+        "Clôture franche sous 27463 (invalidation du sweep SSL)",
+        "Perte de structure (MSS opposé) avant d’atteindre le TP1"
+      ],
+      "source": "historical_scan",
+      "dataMode": "historical"
+    },
+    {
+      "id": "sig_NQ_15m_ict_SELL_1797578100",
+      "fingerprint": "NQ_15m_ict_SELL_1797578100",
+      "instrument": "NQ",
+      "timeframe": "15m",
+      "strategyId": "ict",
+      "strategyName": "ICT",
+      "direction": "SELL",
+      "stage": "CONFIRMED",
+      "outcome": "SL_HIT",
+      "entryPrice": 27449,
+      "stopLoss": 27498.5,
+      "tp1": 27374.75,
+      "tp2": 27325.25,
+      "riskReward1": 1.5,
+      "riskReward2": 2.5,
+      "confidence": 76,
+      "confidenceBreakdown": [
+        {
+          "label": "Liquidity Sweep validé",
+          "points": 25,
+          "maxPoints": 25
+        },
+        {
+          "label": "Rejection bougie / Displacement",
+          "points": 10,
+          "maxPoints": 18
+        },
+        {
+          "label": "Fair Value Gap (FVG)",
+          "points": 18,
+          "maxPoints": 18
+        },
+        {
+          "label": "Order Block aligné",
+          "points": 0,
+          "maxPoints": 16
+        },
+        {
+          "label": "Premium / Discount (50%)",
+          "points": 13,
+          "maxPoints": 13
+        },
+        {
+          "label": "Kill Zone horaire",
+          "points": 10,
+          "maxPoints": 10
+        }
+      ],
+      "timestamp": 1797578100,
+      "detectedAt": "2026-12-18T07:15:00.000Z",
+      "resolvedAt": "2026-12-18T08:00:00.000Z",
+      "resolvedPrice": 27498.5,
+      "resultPoints": -49.5,
+      "theoreticalUsd": -990,
+      "explanation": "Configuration ICT baissière : sweep BSL suivi d'une réintégration vendeuse en zone Premium avec FVG actif.",
+      "confirmations": [
+        "Balayage de liquidité acheteuse (BSL) au-dessus de 27466",
+        "Clôture de rejet de 29% du range de la bougie",
+        "Présence d’un Fair Value Gap directionnel récent",
+        "Exécution en zone Premium (> 50%)",
+        "Fenêtre institutionnelle active : London Kill Zone"
+      ],
+      "invalidationConditions": [
+        "Clôture franche au-dessus de 27498.5 (invalidation du sweep BSL)",
+        "Perte de structure (MSS opposé) avant d’atteindre le TP1"
+      ],
+      "source": "historical_scan",
+      "dataMode": "historical"
+    }
+  ],
+  "realTrades": [],
+  "notifications": [
+    {
+      "type": "BUY",
+      "title": "Signal BUY confirmé",
+      "message": "NQ (15m) · ICT @ 27531.25 · SL 27463 · TP1 27633.75",
+      "instrument": "NQ",
+      "strategyId": "ict",
+      "strategyName": "ICT",
+      "timeframe": "15m",
+      "price": 27531.25,
+      "signalId": "sig_NQ_15m_ict_BUY_1797601500",
+      "id": "notif_1798399389601_eh1vc",
+      "timestamp": "2026-12-27T19:23:09.601Z",
+      "read": false
+    },
+    {
+      "type": "SELL",
+      "title": "Signal SELL confirmé",
+      "message": "NQ (15m) · ICT @ 27449 · SL 27498.5 · TP1 27374.75",
+      "instrument": "NQ",
+      "strategyId": "ict",
+      "strategyName": "ICT",
+      "timeframe": "15m",
+      "price": 27449,
+      "signalId": "sig_NQ_15m_ict_SELL_1797578100",
+      "id": "notif_1798399389599_wp64v",
+      "timestamp": "2026-12-27T19:23:09.599Z",
+      "read": false
+    },
+    {
+      "type": "SELL",
+      "title": "Signal SELL confirmé",
+      "message": "NQ (1m) · Second Entry @ 28334.25 · SL 28376 · TP1 28271.75",
+      "instrument": "NQ",
+      "strategyId": "second_entry",
+      "strategyName": "Second Entry",
+      "timeframe": "1m",
+      "price": 28334.25,
+      "signalId": "sig_NQ_1m_second_entry_SELL_1798130280",
+      "id": "notif_1798398931615_sr0yo",
+      "timestamp": "2026-12-27T19:15:31.615Z",
+      "read": false
+    },
+    {
+      "type": "BUY",
+      "title": "Signal BUY confirmé",
+      "message": "NQ (1m) · Second Entry @ 28148.25 · SL 28128.25 · TP1 28178.25",
+      "instrument": "NQ",
+      "strategyId": "second_entry",
+      "strategyName": "Second Entry",
+      "timeframe": "1m",
+      "price": 28148.25,
+      "signalId": "sig_NQ_1m_second_entry_BUY_1798085340",
+      "id": "notif_1798398931615_ivgra",
+      "timestamp": "2026-12-27T19:15:31.615Z",
+      "read": false
+    },
+    {
+      "type": "SELL",
+      "title": "Signal SELL confirmé",
+      "message": "NQ (5m) · ICT @ 27926 · SL 27993 · TP1 27825.5",
+      "instrument": "NQ",
+      "strategyId": "ict",
+      "strategyName": "ICT",
+      "timeframe": "5m",
+      "price": 27926,
+      "signalId": "sig_NQ_5m_ict_SELL_1798037400",
+      "id": "notif_1798398426378_jyt1d",
+      "timestamp": "2026-12-27T19:07:06.378Z",
+      "read": false
+    },
+    {
+      "type": "BUY",
+      "title": "Signal BUY confirmé",
+      "message": "NQ (5m) · ICT @ 27873 · SL 27838.75 · TP1 27924.5",
+      "instrument": "NQ",
+      "strategyId": "ict",
+      "strategyName": "ICT",
+      "timeframe": "5m",
+      "price": 27873,
+      "signalId": "sig_NQ_5m_ict_BUY_1797984000",
+      "id": "notif_1798398426377_gcqil",
+      "timestamp": "2026-12-27T19:07:06.377Z",
+      "read": false
+    }
+  ],
+  "chatMessages": [
+    {
+      "id": "welcome-msg",
+      "role": "assistant",
+      "provider": "gemini",
+      "model": "gemini-helium",
+      "content": "Bonjour ! Je suis prêt à analyser les signaux réels détectés (ICT, SMC, Second Entry), expliquer pourquoi une configuration est validée ou rejetée, et concevoir de nouvelles stratégies structurées à partir de vos idées.",
+      "createdAt": "2026-12-27T19:06:49.915Z"
+    }
+  ],
+  "lastUpdated": "2026-12-27T19:23:12.689Z"
+}
